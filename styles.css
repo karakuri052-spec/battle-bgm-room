@@ -196,6 +196,81 @@ html, body {
 }
 .btn-ghost:hover { color: var(--fg); border-color: var(--primary); }
 
+/* 作品カテゴリ切替タブ */
+.category-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .category-tabs { width: auto; }
+}
+.category-tab {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.category-tab:hover { color: var(--fg); }
+.category-tab.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+.category-tab.active[data-category="momori"] {
+  background: var(--accent);
+  color: #052e16;
+}
+.category-tab-badge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(148, 163, 184, 0.18);
+  color: inherit;
+}
+.category-tab.active .category-tab-badge {
+  background: rgba(7, 11, 20, 0.22);
+}
+
+/* モモリの森タブ選択時のさりげない緑アクセント */
+.theme-momori .track-card.active {
+  border-color: var(--accent);
+  background: linear-gradient(160deg, rgba(52, 211, 153, 0.14), rgba(15, 23, 42, 0.94));
+  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.25);
+}
+.theme-momori .badge {
+  background: rgba(52, 211, 153, 0.16);
+  color: var(--accent);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+.theme-momori .btn-save {
+  background: var(--accent);
+  color: #052e16;
+}
+.theme-momori .memo-input:focus {
+  border-color: var(--accent);
+}
+.theme-momori .brand-dot {
+  background: linear-gradient(135deg, var(--accent), #6ee7b7);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.7);
+}
+
 /* Track Cards */
 .track-grid {
   display: grid;

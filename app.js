@@ -1,77 +1,35 @@
+/**
+ * Sound Room メイン制御スクリプト
+ *
+ * ・作品カテゴリタブ（Battle BGM / モモリの森）で楽曲一覧を切り替える
+ * ・既存の localStorage キー（battle_bgm_room_v1）と後方互換を維持する
+ * ・Battle BGM は従来の MP3 / リアルタイム演奏・7バリエーション切替をそのまま維持
+ * ・モモリの森はフル版MP3の再生・ループ・保存・お気に入り・再生回数・メモに対応
+ */
+
+import { BATTLE_VARIANTS, CATALOG, CATEGORIES } from "./catalog.js";
+
 const STORAGE_KEY = "battle_bgm_room_v1";
 
-const VARIANTS = [
-  { id: "full", label: "フル版" },
-  { id: "flute", label: "フルート" },
-  { id: "viola", label: "ヴィオラ" },
-  { id: "violin", label: "バイオリン" },
-  { id: "piano", label: "ピアノ" },
-  { id: "xylophone", label: "シロフォン" },
-  { id: "piccolo", label: "ピッコロ" },
-];
+/** カテゴリIDで絞り込んだ楽曲リストを返す */
+function getTracksByCategory(categoryId) {
+  return CATALOG.filter((item) => item.category === categoryId);
+}
 
-const CATALOG = [
-  {
-    id: "battle1",
-    trackKey: "battle1",
-    order: 1,
-    badge: "BATTLE 1",
-    title: "ロボット vs. 自然",
-    subtitle: "アップテンポで互いが主張し合う王道バトル（名作RPGサンプラー風）",
-    bpm: 168,
-    musicalKey: "D minor",
-    durationFull: "0:53",
-    durationLoop: "0:46",
-    sections: ["INTRO", "A: ロボ優勢", "B: 自然反撃", "C: 掛け合い", "D: 総力戦"],
-    defaultLead: "flute",
-  },
-  {
-    id: "battle2",
-    trackKey: "battle2",
-    order: 2,
-    badge: "BATTLE 2",
-    title: "巨鋼兵器 vs. 大地の咆哮",
-    subtitle: "4m級兵器ロボットの重厚な圧と、自然の押し返す力強さがぶつかり合う",
-    bpm: 150,
-    musicalKey: "C minor",
-    durationFull: "0:59",
-    durationLoop: "0:51",
-    sections: ["INTRO", "A: 巨鋼", "B: 反撃", "C: 激突", "D: 総力戦"],
-    defaultLead: "flute",
-  },
-  {
-    id: "battle3",
-    trackKey: "battle3",
-    order: 3,
-    badge: "BATTLE 3",
-    title: "幹部のスカ・パレード vs. 自然の抗戦",
-    subtitle: "トランペット主役のにぎやかなスカパラ調。自然側がちょっと圧倒される展開",
-    bpm: 175,
-    musicalKey: "G minor",
-    durationFull: "0:51",
-    durationLoop: "0:44",
-    sections: ["INTRO", "A: 幹部", "B: 抗戦", "C: 圧迫", "D: 大混戦"],
-    defaultLead: "flute",
-  },
-  {
-    id: "battle4",
-    trackKey: "battle4",
-    order: 4,
-    badge: "BATTLE 4",
-    title: "反逆の自然進軍 vs. ロボット迎撃網",
-    subtitle: "自然側が先手で切り込む勇ましく強気な攻め。ロボットも負けじと迎撃する総力戦",
-    bpm: 160,
-    musicalKey: "E minor",
-    durationFull: "0:56",
-    durationLoop: "0:48",
-    sections: ["INTRO", "A: 自然猛攻", "B: ロボ迎撃", "C: 攻防激突", "D: 決戦凱歌"],
-    defaultLead: "flute",
-  },
-];
+/** カテゴリ定義を取得する */
+function getCategoryItem(categoryId) {
+  return CATEGORIES.find((c) => c.id === categoryId) || CATEGORIES[0];
+}
 
+/** 初期状態オブジェクトを生成する */
 function createEmptyState() {
   return {
+    activeCategory: "battle",
     lastTrackId: "battle1",
+    lastTrackByCategory: {
+      battle: "battle1",
+      momori: "momori_village",
+    },
     lastVariant: "full",
     playbackMode: window.innerWidth < 640 ? "mp3" : "synth",
     loopEnabled: true,
@@ -79,6 +37,7 @@ function createEmptyState() {
   };
 }
 
+/** localStorage から状態を読み込む（既存フォーマットとの後方互換を保証） */
 function loadState() {
   const fallback = createEmptyState();
   try {
@@ -86,10 +45,28 @@ function loadState() {
     if (!raw) return fallback;
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object") return fallback;
+
+    const validCategory = CATEGORIES.some((c) => c.id === parsed.activeCategory)
+      ? parsed.activeCategory
+      : fallback.activeCategory;
     const validTrack = CATALOG.some((c) => c.id === parsed.lastTrackId)
       ? parsed.lastTrackId
       : fallback.lastTrackId;
-    const validVariant = VARIANTS.some((v) => v.id === parsed.lastVariant)
+
+    // カテゴリ別の前回選択トラックIDを復元
+    const lastTrackByCategory = { ...fallback.lastTrackByCategory };
+    if (parsed.lastTrackByCategory && typeof parsed.lastTrackByCategory === "object") {
+      for (const cat of CATEGORIES) {
+        const candidate = parsed.lastTrackByCategory[cat.id];
+        if (CATALOG.some((c) => c.id === candidate && c.category === cat.id)) {
+          lastTrackByCategory[cat.id] = candidate;
+        }
+      }
+    } else if (CATALOG.some((c) => c.id === validTrack && c.category === "battle")) {
+      lastTrackByCategory.battle = validTrack;
+    }
+
+    const validVariant = BATTLE_VARIANTS.some((v) => v.id === parsed.lastVariant)
       ? parsed.lastVariant
       : fallback.lastVariant;
     const validMode = parsed.playbackMode === "mp3" || parsed.playbackMode === "synth"
@@ -99,8 +76,11 @@ function loadState() {
       ? parsed.loopEnabled
       : fallback.loopEnabled;
     const tracks = parsed.tracks && typeof parsed.tracks === "object" ? parsed.tracks : {};
+
     return {
-      lastTrackId: validTrack,
+      activeCategory: validCategory,
+      lastTrackId: lastTrackByCategory[validCategory] || validTrack,
+      lastTrackByCategory,
       lastVariant: validVariant,
       playbackMode: validMode,
       loopEnabled: validLoop,
@@ -111,6 +91,7 @@ function loadState() {
   }
 }
 
+/** 状態を localStorage へ保存する */
 function saveState(nextState) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
@@ -122,6 +103,10 @@ function saveState(nextState) {
 
 const el = (id) => document.getElementById(id);
 
+const appEl = el("app");
+const brandTitle = el("brandTitle");
+const brandSub = el("brandSub");
+const categoryTabs = el("categoryTabs");
 const trackGrid = el("trackGrid");
 const activeBadge = el("activeBadge");
 const activeMeta = el("activeMeta");
@@ -129,6 +114,7 @@ const activePlayCount = el("activePlayCount");
 const activeTitle = el("activeTitle");
 const activeSubtitle = el("activeSubtitle");
 const favBtn = el("favBtn");
+const modeBar = el("modeBar");
 const modeMp3Btn = el("modeMp3Btn");
 const modeSynthBtn = el("modeSynthBtn");
 const mp3Panel = el("mp3Panel");
@@ -148,45 +134,83 @@ const memoStatus = el("memoStatus");
 const saveMemoBtn = el("saveMemoBtn");
 
 const state = loadState();
-let activeTrackId = state.lastTrackId;
+let activeCategory = state.activeCategory;
+let activeTrackId = state.lastTrackByCategory[activeCategory] || state.lastTrackId;
 let activeVariant = state.lastVariant;
 let playbackMode = state.playbackMode;
 let loopEnabled = state.loopEnabled;
 let currentAudioKey = null;
 let currentAudioPlayLoggedKey = null;
 
+/** IDから楽曲カタログ項目を取得する */
 function getCatalogItem(id) {
   return CATALOG.find((c) => c.id === id) || CATALOG[0];
 }
 
+/** ブラウザ保存済みのトラック状態（お気に入り・メモ・再生回数）を取得する */
 function getStoredTrack(id) {
+  const item = getCatalogItem(id);
   const entry = state.tracks[id];
   if (!entry || typeof entry !== "object") {
-    return { favorite: false, memo: "", playCount: 0, defaultLead: getCatalogItem(id).defaultLead };
+    return { favorite: false, memo: "", playCount: 0, defaultLead: item.defaultLead };
   }
   return {
     favorite: Boolean(entry.favorite),
     memo: typeof entry.memo === "string" ? entry.memo.slice(0, 1000) : "",
     playCount: Number.isFinite(entry.playCount) && entry.playCount >= 0 ? Math.floor(entry.playCount) : 0,
-    defaultLead: VARIANTS.some((v) => v.id === entry.defaultLead && v.id !== "full")
+    defaultLead: BATTLE_VARIANTS.some((v) => v.id === entry.defaultLead && v.id !== "full")
       ? entry.defaultLead
-      : getCatalogItem(id).defaultLead,
+      : item.defaultLead,
   };
 }
 
+/** トラック状態を部分更新して保存する */
 function updateStoredTrack(id, patch) {
   const cur = getStoredTrack(id);
   state.tracks[id] = { ...cur, ...patch };
   return saveState(state);
 }
 
+/** カタログ情報と保存済み状態を結合して返す */
 function getTrackData(id) {
   return { ...getCatalogItem(id), ...getStoredTrack(id) };
 }
 
+/** カテゴリタブとヘッダーテーマを描画する */
+function renderCategoryTabs() {
+  const catMeta = getCategoryItem(activeCategory);
+  brandTitle.textContent = catMeta.title;
+  brandSub.textContent = catMeta.subtitle;
+  // カテゴリに応じてテーマ用クラスを切り替える（モモリの森は緑系アクセント）
+  appEl.classList.toggle("theme-momori", activeCategory === "momori");
+
+  categoryTabs.innerHTML = "";
+  for (const cat of CATEGORIES) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.role = "tab";
+    btn.className = `category-tab${cat.id === activeCategory ? " active" : ""}`;
+    btn.dataset.category = cat.id;
+    btn.setAttribute("aria-selected", String(cat.id === activeCategory));
+
+    const label = document.createElement("span");
+    label.textContent = cat.label;
+    const badge = document.createElement("span");
+    badge.className = "category-tab-badge";
+    badge.textContent = cat.badge;
+    btn.append(label, badge);
+
+    btn.addEventListener("click", () => selectCategory(cat.id));
+    categoryTabs.appendChild(btn);
+  }
+}
+
+/** 選択中カテゴリに属する楽曲カード一覧を描画する */
 function renderTrackCards() {
   trackGrid.innerHTML = "";
-  for (const item of CATALOG) {
+  const items = getTracksByCategory(activeCategory);
+
+  for (const item of items) {
     const t = getTrackData(item.id);
     const btn = document.createElement("button");
     btn.type = "button";
@@ -222,9 +246,16 @@ function renderTrackCards() {
   }
 }
 
+/** 音源バリエーションボタン（Battle BGMのみ表示）を描画する */
 function renderVariants() {
+  const track = getCatalogItem(activeTrackId);
+  if (!track.hasVariants) {
+    variantGrid.classList.add("hidden");
+    return;
+  }
+  variantGrid.classList.remove("hidden");
   variantGrid.innerHTML = "";
-  for (const v of VARIANTS) {
+  for (const v of BATTLE_VARIANTS) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = `variant-btn${v.id === activeVariant ? " active" : ""}`;
@@ -235,10 +266,13 @@ function renderVariants() {
   }
 }
 
+/** 選択中の楽曲タイトル・メタ情報・構成セクション・メモ欄を描画する */
 function renderActiveHeader() {
   const t = getTrackData(activeTrackId);
   activeBadge.textContent = t.badge;
-  activeMeta.textContent = `${t.bpm} BPM · ${t.musicalKey} · Full ${t.durationFull} / Loop ${t.durationLoop}`;
+  activeMeta.textContent = t.durationLoop
+    ? `${t.bpm} BPM · ${t.musicalKey} · Full ${t.durationFull} / Loop ${t.durationLoop}`
+    : `${t.bpm} BPM · ${t.musicalKey} · Full ${t.durationFull}`;
   activePlayCount.textContent = `再生 ${t.playCount}回`;
   activeTitle.textContent = t.title;
   activeSubtitle.textContent = t.subtitle;
@@ -259,8 +293,13 @@ function renderActiveHeader() {
   memoCount.textContent = `${memoInput.value.length}/1000`;
 }
 
+/** 再生モードUI（Battle BGMのみ MP3 / リアルタイム演奏 を切替表示）を更新する */
 function renderModeUi() {
-  const isMp3 = playbackMode === "mp3";
+  const track = getCatalogItem(activeTrackId);
+  const canUseSynth = Boolean(track.hasSynth);
+  const isMp3 = !canUseSynth || playbackMode === "mp3";
+
+  modeBar.classList.toggle("hidden", !canUseSynth);
   modeMp3Btn.classList.toggle("active", isMp3);
   modeMp3Btn.setAttribute("aria-selected", String(isMp3));
   modeSynthBtn.classList.toggle("active", !isMp3);
@@ -272,22 +311,29 @@ function renderModeUi() {
   audioEl.loop = loopEnabled;
 }
 
+/** OSのメディアセッション情報を更新する */
 function updateMediaSession(track, variantLabel) {
   if (!("mediaSession" in navigator)) return;
   try {
+    const cat = getCategoryItem(track.category);
     navigator.mediaSession.metadata = new MediaMetadata({
       title: `${track.badge}: ${track.title} (${variantLabel})`,
-      artist: "Battle BGM Sound Room",
+      artist: cat.title,
       album: `${track.bpm} BPM · ${track.musicalKey}`,
     });
   } catch (_) {}
 }
 
+/** 選択中トラック＆バリエーションのMP3をプレイヤーへ読み込む */
 function loadMp3Audio(autoPlay = false) {
   const track = getCatalogItem(activeTrackId);
-  const vMeta = VARIANTS.find((v) => v.id === activeVariant) || VARIANTS[0];
-  const key = `${activeTrackId}/${activeVariant}`;
-  const audioUrl = `./audio/${activeTrackId}/${activeVariant}.mp3`;
+  const usesVariants = Boolean(track.hasVariants);
+  const variantId = usesVariants ? activeVariant : "full";
+  const vMeta = BATTLE_VARIANTS.find((v) => v.id === variantId) || BATTLE_VARIANTS[0];
+  const key = `${activeTrackId}/${variantId}`;
+  // モモリの森など単体MP3を持つ曲は audioUrl をそのまま利用する
+  const audioUrl = track.audioUrl || `./audio/${activeTrackId}/${variantId}.mp3`;
+  const downloadName = track.downloadName || `${activeTrackId}_${variantId}.mp3`;
 
   audioNowLabel.textContent = `${track.badge}: ${vMeta.label}`;
   currentAudioKey = key;
@@ -295,8 +341,8 @@ function loadMp3Audio(autoPlay = false) {
   audioEl.src = audioUrl;
   audioEl.loop = loopEnabled;
   mp3DownloadLink.href = audioUrl;
-  mp3DownloadLink.download = `${activeTrackId}_${activeVariant}.mp3`;
-  audioStatus.textContent = activeVariant === "full"
+  mp3DownloadLink.download = downloadName;
+  audioStatus.textContent = variantId === "full"
     ? `フル版 (${track.durationFull})`
     : `シームレスループ版 (${track.durationLoop})`;
   updateMediaSession(track, vMeta.label);
@@ -306,6 +352,7 @@ function loadMp3Audio(autoPlay = false) {
   }
 }
 
+/** リアルタイム演奏プレイヤー（Battle BGM用 iframe）を読み込む */
 function loadSynthPlayer() {
   audioEl.pause();
   const nextSrc = `./players/${activeTrackId}.html`;
@@ -319,28 +366,65 @@ function loadSynthPlayer() {
   synthFrame.src = nextSrc;
 }
 
+/** 現在のトラックに合わせて適切なプレイヤーを表示・ロードする */
+function syncPlayerForActiveTrack(autoPlay = false) {
+  const track = getCatalogItem(activeTrackId);
+  renderModeUi();
+  renderVariants();
+  if (track.hasSynth && playbackMode === "synth") {
+    loadSynthPlayer();
+  } else {
+    // 非シンセ曲へ移動した場合は裏でiframeが鳴り続けないようクリアする
+    if (synthFrame.getAttribute("src") !== "about:blank") {
+      synthFrame.src = "about:blank";
+    }
+    loadMp3Audio(autoPlay);
+  }
+}
+
 synthFrame.addEventListener("load", () => {
-  if (playbackMode !== "synth") return;
+  const track = getCatalogItem(activeTrackId);
+  if (!track.hasSynth || playbackMode !== "synth") return;
   if (synthFrame.getAttribute("src") === "about:blank") return;
   synthLoading.classList.add("hidden");
   synthFrame.classList.remove("hidden");
 });
 
+/** 作品カテゴリを切り替える */
+function selectCategory(categoryId) {
+  if (categoryId === activeCategory) return;
+  audioEl.pause();
+  activeCategory = categoryId;
+  state.activeCategory = categoryId;
+
+  const list = getTracksByCategory(categoryId);
+  const remembered = state.lastTrackByCategory[categoryId];
+  activeTrackId = list.some((c) => c.id === remembered) ? remembered : list[0].id;
+  state.lastTrackByCategory[categoryId] = activeTrackId;
+  state.lastTrackId = activeTrackId;
+  saveState(state);
+
+  memoStatus.textContent = "";
+  renderCategoryTabs();
+  renderTrackCards();
+  renderActiveHeader();
+  syncPlayerForActiveTrack(false);
+}
+
+/** 楽曲カード選択時の処理 */
 function selectTrack(trackId) {
   if (trackId === activeTrackId) return;
   activeTrackId = trackId;
   state.lastTrackId = trackId;
+  state.lastTrackByCategory[activeCategory] = trackId;
   saveState(state);
   memoStatus.textContent = "";
   renderTrackCards();
   renderActiveHeader();
-  if (playbackMode === "mp3") {
-    loadMp3Audio(false);
-  } else {
-    loadSynthPlayer();
-  }
+  syncPlayerForActiveTrack(false);
 }
 
+/** 音源バリエーション選択時の処理（Battle BGM用） */
 function selectVariant(variantId) {
   activeVariant = variantId;
   state.lastVariant = variantId;
@@ -353,7 +437,10 @@ function selectVariant(variantId) {
   loadMp3Audio(true);
 }
 
+/** 再生モード（MP3 / リアルタイム演奏）切替時の処理 */
 function switchMode(nextMode) {
+  const track = getCatalogItem(activeTrackId);
+  if (!track.hasSynth) return;
   if (playbackMode === nextMode) return;
   playbackMode = nextMode;
   state.playbackMode = nextMode;
@@ -405,13 +492,8 @@ saveMemoBtn.addEventListener("click", () => {
   memoStatus.textContent = ok ? "保存しました" : "保存失敗";
 });
 
-// Initial render
+// 初回描画
+renderCategoryTabs();
 renderTrackCards();
-renderVariants();
 renderActiveHeader();
-renderModeUi();
-if (playbackMode === "mp3") {
-  loadMp3Audio(false);
-} else {
-  loadSynthPlayer();
-}
+syncPlayerForActiveTrack(false);
