@@ -108,6 +108,7 @@ const brandTitle = el("brandTitle");
 const brandSub = el("brandSub");
 const categoryTabs = el("categoryTabs");
 const trackGrid = el("trackGrid");
+const trackListCount = el("trackListCount");
 const activeBadge = el("activeBadge");
 const activeMeta = el("activeMeta");
 const activePlayCount = el("activePlayCount");
@@ -209,6 +210,9 @@ function renderCategoryTabs() {
 function renderTrackCards() {
   trackGrid.innerHTML = "";
   const items = getTracksByCategory(activeCategory);
+  if (trackListCount) {
+    trackListCount.textContent = `${items.length}曲`;
+  }
 
   for (const item of items) {
     const t = getTrackData(item.id);

@@ -19,7 +19,8 @@
 html, body {
   margin: 0;
   padding: 0;
-  min-height: 100%;
+  height: 100%;
+  overflow: hidden;
   background: radial-gradient(circle at top right, #111c36 0%, var(--bg) 52%);
   color: var(--fg);
   font-family: ui-sans-serif, system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
@@ -33,8 +34,24 @@ html, body {
 
 .shell {
   max-width: 960px;
+  height: 100dvh;
   margin: 0 auto;
-  padding: 16px 14px 40px;
+  padding: 12px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.room-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.fixed-top {
+  flex: 0 0 auto;
 }
 
 .center-panel {
@@ -164,9 +181,9 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 16px;
-  padding-bottom: 14px;
-  margin-bottom: 16px;
+  gap: 8px 14px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
 .brand-row {
@@ -271,29 +288,54 @@ html, body {
   box-shadow: 0 0 12px rgba(52, 211, 153, 0.7);
 }
 
-/* Track Cards */
-.track-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  margin-bottom: 16px;
+/* 下部独立スクロール：楽曲リスト */
+.track-list-pane {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
 }
-@media (min-width: 680px) {
-  .track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.track-list-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 6px;
+}
+.track-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 4px 8px 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+.track-list::-webkit-scrollbar { width: 6px; }
+.track-list::-webkit-scrollbar-track { background: transparent; }
+.track-list::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 999px;
 }
 
 .track-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 13px 14px;
-  border-radius: 12px;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 11px;
   border: 1px solid var(--border);
   background: rgba(15, 23, 42, 0.85);
   color: var(--fg);
   text-align: left;
   cursor: pointer;
+  flex-shrink: 0;
   transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
 }
 .track-card:hover { border-color: #475569; background: rgba(22, 32, 54, 0.92); }
@@ -320,10 +362,50 @@ html, body {
   border: 1px solid rgba(56, 189, 248, 0.35);
 }
 .fav-mark { font-size: 0.95rem; color: #facc15; }
-.track-card-title { font-size: 0.94rem; font-weight: 700; line-height: 1.3; }
-.track-card-meta { font-size: 0.72rem; color: var(--muted); }
+.track-card-title { font-size: 0.92rem; font-weight: 700; line-height: 1.3; }
+.track-card-meta { font-size: 0.71rem; color: var(--muted); }
 .track-card-sub {
-  font-size: 0.74rem;
+  font-size: 0.73rem;
+  color: var(--muted);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Player Panel（上部固定・コンパクト余白） */
+.player-panel {
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+@media (min-width: 640px) {
+  .player-panel { padding: 14px 18px; }
+}
+
+.player-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.player-title-wrap { min-width: 0; }
+.player-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-bottom: 4px;
+}
+.meta { font-size: 0.72rem; color: var(--muted); }
+.player-title { margin: 0 0 2px; font-size: 1.1rem; letter-spacing: -0.02em; }
+.player-sub {
+  margin: 0;
+  font-size: 0.78rem;
   color: var(--muted);
   line-height: 1.4;
   display: -webkit-box;
@@ -331,37 +413,6 @@ html, body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-
-/* Player Panel */
-.player-panel {
-  background: rgba(15, 23, 42, 0.92);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 16px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
-}
-@media (min-width: 640px) {
-  .player-panel { padding: 20px; }
-}
-
-.player-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-.player-title-wrap { min-width: 0; }
-.player-badges {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  margin-bottom: 6px;
-}
-.meta { font-size: 0.74rem; color: var(--muted); }
-.player-title { margin: 0 0 4px; font-size: 1.2rem; letter-spacing: -0.02em; }
-.player-sub { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
 
 .btn-icon {
   width: 40px;
@@ -480,21 +531,50 @@ audio { width: 100%; height: 40px; display: block; }
 }
 .synth-frame {
   width: 100%;
-  height: 445px;
+  height: 250px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: rgba(7, 11, 20, 0.72);
   padding: 6px 10px;
 }
 @media (min-width: 640px) {
-  .synth-frame { height: 310px; }
+  .synth-frame { height: 240px; }
 }
+
+/* 構成セクション・メモの折りたたみドロワー */
+.detail-drawer {
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+.detail-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+  user-select: none;
+  padding: 2px 2px;
+}
+.detail-summary::-webkit-details-marker { display: none; }
+.detail-summary::after {
+  content: "▾";
+  font-size: 0.82rem;
+  transition: transform 0.15s ease;
+}
+.detail-drawer[open] .detail-summary { color: var(--fg); }
+.detail-drawer[open] .detail-summary::after { transform: rotate(180deg); }
 
 .detail-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 8px;
+  max-height: 32vh;
+  overflow-y: auto;
 }
 @media (min-width: 680px) {
   .detail-grid { grid-template-columns: 1fr 1.5fr; }
