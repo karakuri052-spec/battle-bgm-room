@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Battle BGM Sound Room</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="shell">
+    <main id="roomView">
+      <header class="topbar">
+        <div class="brand-row">
+          <div class="brand-dot" aria-hidden="true"></div>
+          <div>
+            <div class="brand-title">Battle BGM Sound Room</div>
+            <div class="brand-sub">バトル1〜4 試聴＆ライブ切替ライブラリ</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Track Selector Grid -->
+      <section id="trackGrid" class="track-grid" aria-label="楽曲一覧"></section>
+
+      <!-- Active Player Panel -->
+      <section class="player-panel" aria-label="再生プレイヤー">
+        <div class="player-head">
+          <div class="player-title-wrap">
+            <div class="player-badges">
+              <span id="activeBadge" class="badge">BATTLE 1</span>
+              <span id="activeMeta" class="meta mono">168 BPM · D minor</span>
+              <span id="activePlayCount" class="meta mono">再生 0回</span>
+            </div>
+            <h1 id="activeTitle" class="player-title">ロボット vs. 自然</h1>
+            <p id="activeSubtitle" class="player-sub"></p>
+          </div>
+          <div class="player-actions">
+            <button id="favBtn" type="button" class="btn-icon" aria-label="お気に入り切替" title="お気に入り">☆</button>
+          </div>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="mode-bar" role="tablist" aria-label="再生モード">
+          <button id="modeMp3Btn" type="button" role="tab" class="mode-btn">
+            MP3 再生（スマホ向け）
+          </button>
+          <button id="modeSynthBtn" type="button" role="tab" class="mode-btn">
+            リアルタイム演奏（途中切替・BPM）
+          </button>
+        </div>
+
+        <!-- Mode A: Native MP3 Player -->
+        <div id="mp3Panel" class="mode-panel">
+          <div class="variant-grid" id="variantGrid" aria-label="音源バリエーション"></div>
+          <div class="audio-box">
+            <div class="audio-status-row">
+              <span id="audioNowLabel" class="audio-now">フル版</span>
+              <div class="audio-mini-controls">
+                <button id="mp3LoopBtn" type="button" class="chip chip-active">ループ ON</button>
+                <a id="mp3DownloadLink" class="chip link-chip" download>MP3保存</a>
+              </div>
+            </div>
+            <audio id="audioEl" controls playsinline preload="none"></audio>
+            <div id="audioStatus" class="audio-hint"></div>
+          </div>
+        </div>
+
+        <!-- Mode B: Interactive Real-Time Synth Engine -->
+        <div id="synthPanel" class="mode-panel hidden">
+          <div id="synthLoading" class="synth-loading hidden">リアルタイム音源を読み込み中...</div>
+          <iframe id="synthFrame" title="リアルタイム演奏プレイヤー" class="synth-frame" allow="autoplay"></iframe>
+        </div>
+
+        <!-- Track Structure & Memo -->
+        <div class="detail-grid">
+          <div class="detail-card">
+            <div class="detail-label">構成セクション</div>
+            <div id="sectionPills" class="pill-row"></div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-head">
+              <label for="memoInput" class="detail-label">メモ（このブラウザに保存）</label>
+              <span id="memoStatus" class="memo-status"></span>
+            </div>
+            <textarea id="memoInput" class="memo-input" rows="2" maxlength="1000" placeholder="調整したいポイントや使用シーンのメモ..."></textarea>
+            <div class="memo-foot">
+              <span id="memoCount" class="mono muted-sm">0/1000</span>
+              <button id="saveMemoBtn" type="button" class="btn-save">メモを保存</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
