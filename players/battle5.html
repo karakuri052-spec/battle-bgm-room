@@ -306,6 +306,76 @@
         }
       }
 
+      // Pitch classes for clean chord-tone harmony voicing (strictly >= 3 semitones spacing)
+      const CHORD_PCS = {
+        "F#m":    [6, 9, 1],
+        "D":      [2, 6, 9],
+        "Dmaj7":  [2, 6, 9, 1],
+        "E":      [4, 8, 11],
+        "C#m":    [1, 4, 8],
+        "C#sus4": [1, 6, 8],
+        "C#7":    [1, 5, 8, 11],
+        "Bm":     [11, 2, 6],
+        "A":      [9, 1, 4]
+      };
+
+      function getChordHarmonies(melodyMidi, chordName, count) {
+        const pcs = CHORD_PCS[chordName];
+        if (!pcs || count <= 0) return [];
+        const res = [];
+        let cursor = melodyMidi - 3;
+        while (res.length < count && cursor >= 54) {
+          if (pcs.includes(cursor % 12)) {
+            res.push(cursor);
+            cursor -= 3;
+          } else {
+            cursor -= 1;
+          }
+        }
+        return res;
+      }
+
+      function addAllyChordPhrase(bar, chordName, list, velMul = 1.0, mode = "triad") {
+        for (const item of list) {
+          const s = item[0], note = item[1], dur = item[2];
+          let vel = 1.0, extraOpts = null;
+          if (typeof item[3] === "number" && Number.isFinite(item[3])) {
+            vel = item[3];
+            extraOpts = item[4] || null;
+          } else if (item[3] && typeof item[3] === "object") {
+            vel = 1.0;
+            extraOpts = item[3];
+          }
+          const midi = N(note);
+          const mainOpts = extraOpts ? Object.assign({}, extraOpts) : null;
+          add(bar, s, "ally_lead", "ally_lead", midi, dur, vel * velMul, mainOpts);
+
+          let harmCount = 0;
+          let v1 = 0.74, v2 = 0.66;
+          if (mode === "gentle") {
+            if (dur >= 4) { harmCount = 1; v1 = 0.58; }
+          } else if (mode === "duet") {
+            if (dur >= 3 || (dur >= 2 && s % 4 === 0)) harmCount = 1;
+          } else if (mode === "triad") {
+            if (dur >= 4) harmCount = 2;
+            else if (dur >= 2) harmCount = 1;
+          } else if (mode === "power") {
+            if (dur >= 3 || (dur >= 2 && s % 4 === 0)) harmCount = 2;
+            else if (dur >= 2) harmCount = 1;
+          }
+
+          if (harmCount > 0) {
+            const harms = getChordHarmonies(midi, chordName, harmCount);
+            if (harms.length >= 1) {
+              add(bar, s, "ally_lead", "ally_lead", harms[0], dur, vel * velMul * v1, { harm: true, voice: 1 });
+            }
+            if (harms.length >= 2) {
+              add(bar, s, "ally_lead", "ally_lead", harms[1], dur, vel * velMul * v2, { harm: true, voice: 2 });
+            }
+          }
+        }
+      }
+
       function addChoir(bar, step, chordName, dur, vel, topNote) {
         for (const note of CHORDS[chordName].choir) {
           add(bar, step, "enemy_choir", "choir", N(note), dur, vel, null);
@@ -504,18 +574,18 @@
       addChoir(2, 0, "Bm", 14.5, 0.76, "B4");
       addHarpPattern(2, "Bm", "calm", 0.96);
       addStrings(2, 0, "Bm", 14.5, 0.64);
-      addNotes(2, "ally_lead", [
+      addAllyChordPhrase(2, "Bm", [
         [0, "F#5", 6, 0.88, { scoop: true }], [8, "A5", 4, 0.92], [12, "B5", 4, 0.96]
-      ], 0.92);
+      ], 0.92, "gentle");
 
       addChoir(3, 0, "C#sus4", 14.5, 0.80, "C#5");
       addHarpPattern(3, "C#sus4", "calm", 0.98);
       addStrings(3, 0, "C#sus4", 14.5, 0.68);
       add(3, 8, "nature_perc", "timpani", 42, 3.0, 0.56, null);
       add(3, 12, "nature_perc", "timpani", 42, 2.2, 0.68, null);
-      addNotes(3, "ally_lead", [
+      addAllyChordPhrase(3, "C#sus4", [
         [0, "C#6", 5, 0.94, { scoop: true }], [6, "B5", 2, 0.88], [8, "G#5", 5, 0.92], [14, "A5", 2, 0.90]
-      ], 0.94);
+      ], 0.94, "gentle");
 
       // Bars 4-5: Filtered Amen Break & deep sub-bass drone enter for momentum swell!
       addChoir(4, 0, "D", 14.5, 0.86, "A4");
@@ -525,9 +595,9 @@
       addAmenBar(4, 0, { soft: true, velMul: 0.82 });
       addStrings(4, 0, "D", 14.5, 0.70);
       add(4, 0, "nature_perc", "timpani", 42, 3.0, 0.76, null);
-      addNotes(4, "ally_lead", [
+      addAllyChordPhrase(4, "D", [
         [0, "A5", 4, 0.96, { scoop: true }], [6, "F#5", 2, 0.90], [8, "D6", 4, 1.00], [12, "C#6", 1, 0.92], [13, "D6", 1, 0.96], [14, "E6", 2, 1.00]
-      ], 0.95);
+      ], 0.95, "duet");
 
       addChoir(5, 0, "E", 14.5, 0.92, "B4");
       addOrgan(5, 0, "E", 14.5, 0.86);
@@ -537,9 +607,9 @@
       addStrings(5, 0, "E", 14.5, 0.74);
       add(5, 0, "nature_perc", "timpani", 42, 2.4, 0.80, null);
       add(5, 8, "nature_perc", "taiko", 42, 2.0, 0.72, null);
-      addNotes(5, "ally_lead", [
+      addAllyChordPhrase(5, "E", [
         [0, "E6", 4, 1.02, { scoop: true }], [4, "B5", 4, 0.94], [8, "G#5", 2, 0.92], [11, "B5", 1, 0.94], [12, "E6", 4, 1.04]
-      ], 0.96);
+      ], 0.96, "duet");
 
       // Bars 6-7: Brass awakening & huge flam drop into Section A!
       add(6, 0, "enemy_bell", "bell", N("B4"), 9.0, 0.92, null);
@@ -551,9 +621,9 @@
       addAmenBar(6, 2, { soft: true, velMul: 1.02 });
       addStrings(6, 0, "Bm", 14.5, 0.78);
       add(6, 0, "nature_perc", "timpani", 42, 2.6, 0.84, null);
-      addNotes(6, "ally_lead", [
+      addAllyChordPhrase(6, "Bm", [
         [0, "F#6", 5, 1.04, { scoop: true }], [6, "D6", 2, 0.96], [8, "B5", 2, 0.94], [10, "C#6", 1, 0.96], [11, "D6", 1, 0.98], [12, "F#6", 4, 1.06]
-      ], 0.96);
+      ], 0.96, "triad");
 
       addChoir(7, 0, "C#7", 14.5, 0.98, "C#5");
       addOrgan(7, 0, "C#7", 14.5, 0.96);
@@ -571,9 +641,9 @@
       add(7, 12, "enemy_amen", "kick", 36, 1.2, 0.98, null);
       add(7, 14, "enemy_amen", "kick", 36, 1.2, 1.02, null);
       for (const s of [12, 13, 14, 15]) add(7, s, "nature_perc", "taiko", 42, 1.1, 0.82 + (s - 12) * 0.07, null);
-      addNotes(7, "ally_lead", [
+      addAllyChordPhrase(7, "C#7", [
         [0, "G#5", 3, 0.98], [3, "B5", 1, 0.96], [4, "C#6", 4, 1.04, { scoop: true }], [9, "E#6", 2, 1.02], [11, "G#6", 1, 1.04], [12, "E#6", 2, 1.06], [14, "G#6", 2, 1.10]
-      ], 0.98);
+      ], 0.98, "triad");
 
       // =====================================================================
       // SECTION A (Bars 8-15): 壮麗降臨 — Full Groove Enters!
@@ -612,7 +682,7 @@
         addHarpPattern(bar, ch, (i === 0 || i === 4) ? "gliss" : "groove", 0.94);
         add(bar, 0, "nature_perc", "timpani", 42, 3.0, 0.84, null);
         add(bar, 8, "nature_perc", "taiko", 42, 2.2, 0.78, null);
-        addNotes(bar, "ally_lead", secAAlly[i], 0.96);
+        addAllyChordPhrase(bar, ch, secAAlly[i], 0.96, "triad");
       }
 
       // =====================================================================
@@ -660,7 +730,7 @@
         if (i === 3 || i === 7) {
           for (const s of [12, 14]) add(bar, s, "nature_perc", "taiko", 42, 1.4, 0.86, null);
         }
-        addNotes(bar, "ally_lead", secA2Ally[i], 0.98);
+        addAllyChordPhrase(bar, ch, secA2Ally[i], 0.98, "power");
       }
 
       // =====================================================================
@@ -683,7 +753,7 @@
         }
         addStrings(bar, 0, ch, 14.5, 0.34);
         addHarpPattern(bar, ch, i === 0 ? "gliss" : "calm", 0.76);
-        addNotes(bar, "ally_lead", secBCalmAlly[i], 0.72);
+        addAllyChordPhrase(bar, ch, secBCalmAlly[i], 0.72, "gentle");
       }
 
       const secBBuildChords = ["Bm", "C#m", "D", "C#7"];
@@ -722,7 +792,7 @@
         }
         addStrings(bar, 0, ch, 14.0, 0.54 + i * 0.10);
         addHarpPattern(bar, ch, i < 2 ? "calm" : "groove", 0.84 + i * 0.06);
-        addNotes(bar, "ally_lead", secBBuildAlly[i], 0.94);
+        addAllyChordPhrase(bar, ch, secBBuildAlly[i], 0.94, i < 2 ? "duet" : "triad");
       }
 
       // =====================================================================
@@ -780,7 +850,7 @@
           add(bar, 0, "nature_perc", "timpani", 42, 2.4, 0.86, null);
           add(bar, 8, "nature_perc", "taiko", 42, 2.0, 0.84, null);
         }
-        addNotes(bar, "ally_lead", secCAlly[i], 0.96);
+        addAllyChordPhrase(bar, ch, secCAlly[i], 0.96, "power");
       }
 
       // =====================================================================
@@ -829,7 +899,7 @@
             add(bar, s, "nature_perc", "timpani", 42, 3.0, 0.96, null);
             add(bar, s, "nature_perc", "taiko", 42, 2.2, 0.94, null);
           }
-          addNotes(bar, "ally_lead", secDAlly[i], 1.02);
+          addAllyChordPhrase(bar, ch, secDAlly[i], 1.02, "power");
           continue;
         }
         addChoir(bar, 0, ch, 15.0, 1.06, secDTops[i]);
@@ -849,7 +919,7 @@
           add(bar, s, "nature_perc", "timpani", 42, 3.0, 0.96, null);
           add(bar, s, "nature_perc", "taiko", 42, 2.2, 0.94, null);
         }
-        addNotes(bar, "ally_lead", secDAlly[i], 1.02);
+        addAllyChordPhrase(bar, ch, secDAlly[i], 1.02, "power");
       }
 
       events.sort((a, b) => a.step - b.step);
@@ -1059,7 +1129,7 @@
       const nsPres = ctx.createBiquadFilter(); nsPres.type = "peaking"; nsPres.frequency.value = 1750; nsPres.Q.value = 0.85; nsPres.gain.value = 2.0;
       const nsLP = ctx.createBiquadFilter(); nsLP.type = "lowpass"; nsLP.frequency.value = 12000; nsLP.Q.value = 0.6;
       const nsSat = ctx.createWaveShaper(); nsSat.curve = consoleSatCurve;
-      const nsOutGain = ctx.createGain(); nsOutGain.gain.value = 0.68;
+      const nsOutGain = ctx.createGain(); nsOutGain.gain.value = 0.76;
       natureSamplerIn.connect(nsHP); nsHP.connect(nsPres); nsPres.connect(nsLP); nsLP.connect(nsSat); nsSat.connect(nsOutGain); nsOutGain.connect(natureBus);
 
       const cleanupQueue = [];
@@ -1107,14 +1177,32 @@
       const panAmen    = makeVoiceBus(amenIn, -0.12);
       const panAmenS   = makeVoiceBus(amenSoftIn, -0.12);
 
-      // Ally Nature panners (Right)
-      const panAllyLead = makeVoiceBus(natureSamplerIn, 0.42);
-      const fluteBus    = chainFilters([["highpass", 280, 0.7], ["peaking", 900, 0.9, 1.0], ["peaking", 3200, 1.0, 1.2]], panAllyLead);
-      const violaBus    = chainFilters([["highpass", 150, 0.7], ["peaking", 420, 0.9, 1.2], ["peaking", 2200, 1.0, 1.4], ["lowpass", 6800, 0.6]], panAllyLead);
-      const violinBus   = chainFilters([["highpass", 220, 0.7], ["peaking", 3000, 1.0, 1.5], ["lowpass", 9500, 0.6]], panAllyLead);
-      const pianoBus    = chainFilters([["peaking", 260, 0.85, 2.0], ["peaking", 2200, 1.0, 1.2]], panAllyLead);
-      const xyloBus     = chainFilters([["highpass", 320, 0.7], ["peaking", 2400, 1.1, 2.2]], panAllyLead);
-      const piccoloBus  = chainFilters([["highpass", 620, 0.7], ["peaking", 3200, 1.0, -2.5], ["lowpass", 8500, 0.6]], panAllyLead);
+      // Ally Nature stereo ensemble routing (Right-spread chord voicings, zero per-note panner allocation)
+      function makeStereoVoiceBuses(eqBus) {
+        return {
+          main: makeVoiceBus(eqBus, 0.36),
+          h1:   makeVoiceBus(eqBus, 0.18),
+          h2:   makeVoiceBus(eqBus, 0.52)
+        };
+      }
+      function pickVoiceDest(voices, noteOpts) {
+        return (noteOpts && noteOpts.harm) ? (noteOpts.voice === 2 ? voices.h2 : voices.h1) : voices.main;
+      }
+      function harmDelay(noteOpts) {
+        return (noteOpts && noteOpts.harm) ? (noteOpts.voice === 2 ? 0.008 : 0.004) : 0;
+      }
+      const fluteBus    = chainFilters([["highpass", 280, 0.7], ["peaking", 900, 0.9, 1.0], ["peaking", 3200, 1.0, 1.2]], natureSamplerIn);
+      const violaBus    = chainFilters([["highpass", 150, 0.7], ["peaking", 420, 0.9, 1.2], ["peaking", 2200, 1.0, 1.4], ["lowpass", 6800, 0.6]], natureSamplerIn);
+      const violinBus   = chainFilters([["highpass", 220, 0.7], ["peaking", 3000, 1.0, 1.5], ["lowpass", 9500, 0.6]], natureSamplerIn);
+      const pianoBus    = chainFilters([["peaking", 260, 0.85, 2.0], ["peaking", 2200, 1.0, 1.2]], natureSamplerIn);
+      const xyloBus     = chainFilters([["highpass", 320, 0.7], ["peaking", 2400, 1.1, 2.2]], natureSamplerIn);
+      const piccoloBus  = chainFilters([["highpass", 620, 0.7], ["peaking", 3200, 1.0, -2.5], ["lowpass", 8500, 0.6]], natureSamplerIn);
+      const fluteVoices   = makeStereoVoiceBuses(fluteBus);
+      const violaVoices   = makeStereoVoiceBuses(violaBus);
+      const violinVoices  = makeStereoVoiceBuses(violinBus);
+      const pianoVoices   = makeStereoVoiceBuses(pianoBus);
+      const xyloVoices    = makeStereoVoiceBuses(xyloBus);
+      const piccoloVoices = makeStereoVoiceBuses(piccoloBus);
       const panStrings  = makeVoiceBus(natureSamplerIn, 0.30);
       const panHarp     = makeVoiceBus(natureSamplerIn, 0.26);
       const harpBus     = chainFilters([["highpass", 220, 0.7], ["peaking", 2600, 1.0, 2.6], ["peaking", 5200, 0.9, 2.0]], panHarp);
@@ -1208,22 +1296,30 @@
         src.start(t); src.stop(end);
       }
 
-      // ----- ALLY: 6 SWAPPABLE REAL MULTI-SAMPLED MAIN LEADS -----
+      // ----- ALLY: 6 SWAPPABLE REAL MULTI-SAMPLED MAIN LEADS (Chordal Stereo Ensemble) -----
       function playNatureFlute(t, midi, dur, vel, opts) {
-        playSampledVoice("flute", fluteBus, t, midi, dur, vel, 0.40, 0.012, 0.048,
-          opts && opts.scoop ? { scoop: true, scoopAmt: -120, scoopSec: 0.030 } : null);
+        const isHarm = !!(opts && opts.harm);
+        playSampledVoice("flute", pickVoiceDest(fluteVoices, opts), t + harmDelay(opts), midi, dur, vel,
+          isHarm ? 0.32 : 0.44, isHarm ? 0.018 : 0.012, 0.048,
+          (!isHarm && opts && opts.scoop) ? { scoop: true, scoopAmt: -120, scoopSec: 0.030 } : null);
       }
       function playNatureViola(t, midi, dur, vel, opts) {
-        playSampledVoice("viola", violaBus, t, midi - 12, dur, vel, 0.78, 0.014, 0.048,
-          opts && opts.scoop ? { scoop: true, scoopAmt: -110, scoopSec: 0.036 } : null);
+        const isHarm = !!(opts && opts.harm);
+        playSampledVoice("viola", pickVoiceDest(violaVoices, opts), t + harmDelay(opts), midi - 12, dur, vel,
+          isHarm ? 0.58 : 0.84, isHarm ? 0.020 : 0.014, 0.048,
+          (!isHarm && opts && opts.scoop) ? { scoop: true, scoopAmt: -110, scoopSec: 0.036 } : null);
       }
       function playAllyViolin(t, midi, dur, vel, opts) {
-        playSampledVoice("violin", violinBus, t, midi, dur, vel, 0.74, 0.012, 0.048,
-          opts && opts.scoop ? { scoop: true, scoopAmt: -100, scoopSec: 0.032 } : null);
+        const isHarm = !!(opts && opts.harm);
+        playSampledVoice("violin", pickVoiceDest(violinVoices, opts), t + harmDelay(opts), midi, dur, vel,
+          isHarm ? 0.56 : 0.80, isHarm ? 0.018 : 0.012, 0.048,
+          (!isHarm && opts && opts.scoop) ? { scoop: true, scoopAmt: -100, scoopSec: 0.032 } : null);
       }
       function playAllyPiano(t, midi, dur, vel, opts, durSteps, localStep) {
+        const isHarm = !!(opts && opts.harm);
+        const dest = pickVoiceDest(pianoVoices, opts);
         const extraRel = durSteps >= 4 ? 0.30 : 0.18;
-        const baseGain = 0.46;
+        const baseGain = isHarm ? 0.43 : 0.56;
         function playPianoKey(noteMidi, startT, ampScale) {
           const baseMidi = nearestKey(sampleMidis.piano, noteMidi);
           const buf = sampleBuffers.piano[baseMidi];
@@ -1246,35 +1342,41 @@
             g.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak * 0.12), midRel);
           }
           g.gain.linearRampToValueAtTime(0, end);
-          src.connect(lp); lp.connect(g); g.connect(pianoBus);
+          src.connect(lp); lp.connect(g); g.connect(dest);
           registerCleanup(end, g);
           src.start(startT); src.stop(end);
         }
-        playPianoKey(midi, t, 1.0);
-        const octScale = (durSteps >= 4 || ((localStep || 0) % 4 === 0)) ? 0.76 : 0.48;
-        playPianoKey(midi - 12, t + 0.0035, octScale);
+        const t0 = t + harmDelay(opts);
+        playPianoKey(midi, t0, 1.0);
+        if (!isHarm) {
+          const octScale = (durSteps >= 4 || ((localStep || 0) % 4 === 0)) ? 0.66 : 0.42;
+          playPianoKey(midi - 12, t0 + 0.0035, octScale);
+        }
       }
       function playNatureXylophone(t, midi, dur, vel, opts, stepSec, durSteps) {
+        const isHarm = !!(opts && opts.harm);
+        const dest = pickVoiceDest(xyloVoices, opts);
         const baseMidi = nearestKey(sampleMidis.xylophone, midi);
         const buf = sampleBuffers.xylophone[baseMidi];
         if (!buf) return;
         const rate = Math.pow(2, (midi - baseMidi) / 12);
         const maxDur = buf.duration / rate - 0.004;
+        const gainScale = isHarm ? 1.16 : 1.66;
         function strikeXylo(hitT, hitVel, decaySec) {
           const end = Math.min(hitT + maxDur, hitT + decaySec + 0.04);
           const src = ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = rate;
           const g = ctx.createGain();
-          const peak = 1.48 * hitVel;
+          const peak = gainScale * hitVel;
           g.gain.setValueAtTime(peak, hitT);
           g.gain.setValueAtTime(peak, Math.min(end - 0.02, hitT + Math.min(0.05, decaySec * 0.3)));
           g.gain.linearRampToValueAtTime(0, end);
-          src.connect(g); g.connect(xyloBus);
+          src.connect(g); g.connect(dest);
           registerCleanup(end, g);
           src.start(hitT); src.stop(end);
         }
         const primaryDecay = Math.min(0.28, Math.max(0.16, dur * 1.0));
-        strikeXylo(t, vel, primaryDecay);
-        if (durSteps >= 4 && stepSec > 0) {
+        strikeXylo(t + harmDelay(opts), vel, primaryDecay);
+        if (!isHarm && durSteps >= 4 && stepSec > 0) {
           const rollInterval = stepSec * 0.5;
           const limit = dur - stepSec * 0.65;
           let k = 1;
@@ -1286,8 +1388,10 @@
         }
       }
       function playNaturePiccolo(t, midi, dur, vel, opts) {
-        playSampledVoice("piccolo", piccoloBus, t, midi + 12, dur, vel, 0.42, 0.010, 0.042,
-          opts && opts.scoop ? { scoop: true, scoopAmt: -100, scoopSec: 0.024 } : null);
+        const isHarm = !!(opts && opts.harm);
+        playSampledVoice("piccolo", pickVoiceDest(piccoloVoices, opts), t + harmDelay(opts), midi + 12, dur, vel,
+          isHarm ? 0.33 : 0.49, isHarm ? 0.016 : 0.010, 0.042,
+          (!isHarm && opts && opts.scoop) ? { scoop: true, scoopAmt: -100, scoopSec: 0.024 } : null);
       }
 
       let allyLead = (opts.allyLead && ALLY_LEADS[opts.allyLead]) ? opts.allyLead : "flute";
@@ -1313,7 +1417,7 @@
         playSampledVoice("strings", panStrings, t, midi, dur, vel, 0.095, 0.024, 0.095, null);
       }
       function playNatureHarp(t, midi, dur, vel) {
-        playSampledVoice("harp", harpBus, t, midi, Math.min(dur, 0.74), vel, 0.28, 0.003, 0.14, null);
+        playSampledVoice("harp", harpBus, t, midi, Math.min(dur, 0.74), vel, 0.26, 0.003, 0.14, null);
       }
       function playNaturePerc(t, type, vel) {
         const b = type === "taiko" ? sampleBuffers.perc.taiko : sampleBuffers.perc.timpani;
@@ -1783,6 +1887,40 @@
             freqHz: (zc * sr) / (2 * n)
           };
         };
+        const estimateF0 = (startSec, fmin = 180, fmax = 2600) => {
+          const i0 = Math.max(0, Math.floor(startSec * sr));
+          const winLen = Math.min(1600, totalFrames - i0);
+          const lagMin = Math.max(2, Math.floor(sr / fmax));
+          const lagMax = Math.min(Math.floor(winLen / 2), Math.floor(sr / fmin));
+          const m = winLen - lagMax;
+          if (m < 64) return 0;
+          let e0 = 0;
+          for (let i = 0; i < m; i++) { const v = mono[i0 + i]; e0 += v * v; }
+          if (e0 < 1e-4) return 0;
+          const nsdfs = [];
+          let pkLag = lagMin, pkVal = -2;
+          for (let lag = lagMin; lag <= lagMax; lag++) {
+            let num = 0, den = 0;
+            for (let i = 0; i < m; i++) {
+              const a = mono[i0 + i], b = mono[i0 + i + lag];
+              num += 2 * a * b;
+              den += a * a + b * b;
+            }
+            const val = num / Math.max(1e-12, den);
+            nsdfs.push([lag, val]);
+            if (val > pkVal) { pkVal = val; pkLag = lag; }
+          }
+          const thr = Math.max(0.55, pkVal * 0.85);
+          for (let k = 1; k < nsdfs.length - 1; k++) {
+            const [lv, vv] = nsdfs[k];
+            if (vv >= thr && vv >= nsdfs[k - 1][1] && vv >= nsdfs[k + 1][1]) {
+              return Number((sr / lv).toFixed(1));
+            }
+          }
+          return pkVal > 0.4 ? Number((sr / pkLag).toFixed(1)) : 0;
+        };
+        const f0Start = (kind === "xylophone" || kind === "piano") ? (t0 + 0.03) : (t0 + 0.08);
+        const f0Hz = estimateF0(f0Start);
         const atk = winStats(t0, t0 + 0.045);
         const sus = winStats(t0 + 0.20, t0 + 0.38);
         const full = winStats(t0, t0 + 0.45);
@@ -1798,7 +1936,8 @@
           sustainHfDb: Number(sus.hfDb.toFixed(2)),
           hfDecayDb: Number((atk.hfDb - sus.hfDb).toFixed(2)),
           hfRatioDb: Number((full.hfDb - full.rmsDb).toFixed(2)),
-          estFreqHz: Number(full.freqHz.toFixed(1))
+          estFreqHz: Number(full.freqHz.toFixed(1)),
+          f0Hz
         };
       }
       const p  = await probe("piano", 78);     // F#5
