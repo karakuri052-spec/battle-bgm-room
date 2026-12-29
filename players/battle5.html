@@ -97,6 +97,7 @@
   .opacity-20 { opacity: 0.2; }
   .opacity-25 { opacity: 0.25; }
   .opacity-30 { opacity: 0.3; }
+  .opacity-35 { opacity: 0.35; }
   .transition { transition: opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease; }
   .cursor-pointer { cursor: pointer; }
   .hover\:opacity-90:hover { opacity: 0.9; }
@@ -124,7 +125,7 @@
           <div class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
             <span id="sectionBadge" class="truncate">INTRO 天穹降臨</span>
             <span>·</span>
-            <span id="barReadout">Bar 01/36</span>
+            <span id="barReadout">Bar 01/48</span>
             <span>·</span>
             <span id="timeReadout">0:00</span>
           </div>
@@ -148,8 +149,8 @@
       <canvas id="clashCanvas" class="w-full block rounded border border-[var(--card-border)]" style="height:112px;"></canvas>
     </div>
 
-    <!-- Row 3: Interactive 5-Section Progress Bar -->
-    <div class="grid grid-cols-5 gap-1 text-xs" id="sectionBar">
+    <!-- Row 3: Interactive 6-Section Progress Bar -->
+    <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 text-xs" id="sectionBar">
       <button type="button" data-sec="0" class="sec-btn relative overflow-hidden rounded border border-[var(--card-border)] px-1 py-1 text-center transition cursor-pointer">
         <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--primary)] opacity-20 pointer-events-none" style="width:0%"></div>
         <span class="relative font-medium whitespace-nowrap block truncate">INTRO</span>
@@ -159,14 +160,18 @@
         <span class="relative font-medium whitespace-nowrap block truncate">A: 壮麗降臨</span>
       </button>
       <button type="button" data-sec="2" class="sec-btn relative overflow-hidden rounded border border-[var(--card-border)] px-1 py-1 text-center transition cursor-pointer">
+        <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--chart-1)] opacity-35 pointer-events-none" style="width:0%"></div>
+        <span class="relative font-medium whitespace-nowrap block truncate">A': 猛攻加速</span>
+      </button>
+      <button type="button" data-sec="3" class="sec-btn relative overflow-hidden rounded border border-[var(--card-border)] px-1 py-1 text-center transition cursor-pointer">
         <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--chart-2)] opacity-25 pointer-events-none" style="width:0%"></div>
         <span class="relative font-medium whitespace-nowrap block truncate">B: 静寂と祈り</span>
       </button>
-      <button type="button" data-sec="3" class="sec-btn relative overflow-hidden rounded border border-[var(--card-border)] px-1 py-1 text-center transition cursor-pointer">
+      <button type="button" data-sec="4" class="sec-btn relative overflow-hidden rounded border border-[var(--card-border)] px-1 py-1 text-center transition cursor-pointer">
         <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--chart-1)] opacity-25 pointer-events-none" style="width:0%"></div>
         <span class="relative font-medium whitespace-nowrap block truncate">C: 断罪ブレイク</span>
       </button>
-      <button type="button" data-sec="4" class="sec-btn relative overflow-hidden rounded border border-[var(--card-border)] px-1 py-1 text-center transition cursor-pointer">
+      <button type="button" data-sec="5" class="sec-btn relative overflow-hidden rounded border border-[var(--card-border)] px-1 py-1 text-center transition cursor-pointer">
         <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--primary)] opacity-30 pointer-events-none" style="width:0%"></div>
         <span class="relative font-medium whitespace-nowrap block truncate">D: 終焉交響</span>
       </button>
@@ -226,12 +231,12 @@
     // 1. CONSTANTS & CANONICAL SCORE ("天穹の審判者 vs. 命の奏鳴")
     // =========================================================================
     const DEFAULT_BPM = 180;
-    const TOTAL_BARS = 36;
+    const TOTAL_BARS = 48;
     const STEPS_PER_BAR = 16;
-    const TOTAL_STEPS = TOTAL_BARS * STEPS_PER_BAR; // 576
-    const LOOP_START_BAR = 4;
-    const LOOP_START_STEP = LOOP_START_BAR * STEPS_PER_BAR; // 64
-    const SAMPLE_RATE = 44100; // exact barSamples = 58800, LOOPLENGTH = 1881600 (42.667s)
+    const TOTAL_STEPS = TOTAL_BARS * STEPS_PER_BAR; // 768
+    const LOOP_START_BAR = 8;
+    const LOOP_START_STEP = LOOP_START_BAR * STEPS_PER_BAR; // 128
+    const SAMPLE_RATE = 44100; // exact barSamples = 58800, LOOPLENGTH = 2352000 (53.333s)
 
     const ALLY_LEADS = {
       flute:     { label: "フルート" },
@@ -243,11 +248,12 @@
     };
 
     const SECTIONS = [
-      { id: 0, name: "INTRO 天穹降臨", short: "INTRO", startBar: 0, endBar: 3 },
-      { id: 1, name: "A: 壮麗降臨", short: "A: 壮麗降臨", startBar: 4, endBar: 11 },
-      { id: 2, name: "B: 静寂と祈り", short: "B: 静寂と祈り", startBar: 12, endBar: 19 },
-      { id: 3, name: "C: 断罪ブレイク", short: "C: 断罪ブレイク", startBar: 20, endBar: 27 },
-      { id: 4, name: "D: 終焉交響", short: "D: 終焉交響", startBar: 28, endBar: 35 }
+      { id: 0, name: "INTRO 天穹降臨", short: "INTRO", startBar: 0, endBar: 7 },
+      { id: 1, name: "A: 壮麗降臨", short: "A: 壮麗降臨", startBar: 8, endBar: 15 },
+      { id: 2, name: "A': 猛攻加速", short: "A': 猛攻加速", startBar: 16, endBar: 23 },
+      { id: 3, name: "B: 静寂と祈り", short: "B: 静寂と祈り", startBar: 24, endBar: 31 },
+      { id: 4, name: "C: 断罪ブレイク", short: "C: 断罪ブレイク", startBar: 32, endBar: 39 },
+      { id: 5, name: "D: 終焉交響", short: "D: 終焉交響", startBar: 40, endBar: 47 }
     ];
 
     const NOTE_MAP = {
@@ -347,7 +353,7 @@
           add(bar, step, "nature_strings", "strings", N(note), dur, vel, null);
         }
       }
-      // Sparkling featured Concert Harp: 16th-note cascades, baroque drive, & 2-octave glissandos
+      // Sparkling featured Concert Harp: calm 16th waves, bouncy groove, & 2-octave glissandos
       function addHarpPattern(bar, chordName, style, velMul, maxStep) {
         const arp = CHORDS[chordName].harp;
         const limit = (maxStep !== undefined) ? maxStep : 16;
@@ -368,37 +374,54 @@
             add(bar, s, "nature_harp", "harp", N(arp[idx[(s - 6) % idx.length]]) + 12, 1.8, v, null);
           }
         } else {
-          const idx = [0, 2, 4, 5, 3, 5, 4, 2, 1, 3, 5, 6, 2, 4, 6, 3];
-          for (let s = 0; s < limit; s++) {
+          // "groove": sparkling 16th bursts on beats 1 & 3, buoyant 8th bounce on beats 2 & 4
+          const grooveSteps = [0, 1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 14];
+          const idx = [0, 2, 4, 5, 3, 5, 1, 3, 5, 6, 4, 2];
+          for (let k = 0; k < grooveSteps.length; k++) {
+            const s = grooveSteps[k];
+            if (s >= limit) break;
             const isAcc = (s === 0 || s === 3 || s === 6 || s === 8 || s === 11 || s === 14);
-            const v = (isAcc ? 0.92 : 0.66) * velMul;
-            add(bar, s, "nature_harp", "harp", N(arp[idx[s % idx.length]]) + (s >= 8 && arp[idx[s % idx.length]].endsWith("3") ? 12 : 12), 1.6, v, null);
+            const v = (isAcc ? 0.94 : 0.68) * velMul;
+            add(bar, s, "nature_harp", "harp", N(arp[idx[k % idx.length]]) + 12, 1.7, v, null);
           }
-        }
-      }
-      function addReeseBass(bar, chordName, style, velMul) {
-        const root = N(CHORDS[chordName].bass);
-        if (style === "sustain") {
-          add(bar, 0, "enemy_bass", "bass", root + 12, 15.0, 0.92 * velMul, null);
-        } else if (style === "drive") {
-          const pats = [[0, 0, 3.0, 1.00], [3, 0, 2.6, 0.86], [6, 12, 2.0, 0.84], [8, 0, 2.0, 0.98], [10, 0, 2.6, 0.94], [13, 12, 2.4, 0.86]];
-          for (const [s, off, d, v] of pats) {
-            add(bar, s, "enemy_bass", "bass", root + 12 + off, d, v * velMul, null);
-          }
-        } else if (style === "chop") {
-          const pats = [[0, 0, 2.2, 1.02], [2, 0, 1.6, 0.90], [6, 12, 1.8, 0.86], [10, 0, 2.4, 1.00], [12, 0, 1.8, 0.92], [14, 12, 1.8, 0.88]];
-          for (const [s, off, d, v] of pats) {
-            add(bar, s, "enemy_bass", "bass", root + 12 + off, d, v * velMul, null);
-          }
-        } else if (style === "stop") {
-          add(bar, 0, "enemy_bass", "bass", root + 12, 3.2, 1.04 * velMul, null);
-          add(bar, 8, "enemy_bass", "bass", root + 12, 2.6, 0.98 * velMul, null);
-          add(bar, 11, "enemy_bass", "bass", root + 24, 1.8, 0.90 * velMul, null);
-          add(bar, 13, "enemy_bass", "bass", root + 12, 2.4, 0.94 * velMul, null);
         }
       }
 
-      // Authentic 4-bar Amen Break + 32nd-note pitched snare_flam chops (180 BPM)
+      // Deep, kick-locked Groovy Sub-Bass + Octave-Glide Reese
+      function addGrooveBass(bar, chordName, style, velMul, nextChordName) {
+        const root = N(CHORDS[chordName].bass) + 12;
+        const nextRoot = nextChordName ? (N(CHORDS[nextChordName].bass) + 12) : null;
+        if (style === "drone") {
+          add(bar, 0, "enemy_bass", "bass", root, 15.0, 0.96 * velMul, null);
+        } else if (style === "bounce") {
+          // Locked to Amen kicks (0, 2, 10, 11) with pocket rests on snares (4, 12)!
+          add(bar, 0,  "enemy_bass", "bass", root, 2.0, 1.04 * velMul, null);
+          add(bar, 2,  "enemy_bass", "bass", root, 1.9, 0.94 * velMul, null);
+          add(bar, 6,  "enemy_bass", "bass", root, 1.7, 0.90 * velMul, { octUp: true, slideDown: true });
+          add(bar, 10, "enemy_bass", "bass", root, 1.0, 1.02 * velMul, null);
+          add(bar, 11, "enemy_bass", "bass", root, 1.2, 0.92 * velMul, null);
+          if (nextRoot !== null && nextRoot !== root) {
+            add(bar, 14, "enemy_bass", "bass", root, 1.8, 0.92 * velMul, { slideTo: nextRoot });
+          } else {
+            add(bar, 14, "enemy_bass", "bass", root, 1.8, 0.90 * velMul, { octUp: true, slideDown: true });
+          }
+        } else if (style === "chop") {
+          add(bar, 0,  "enemy_bass", "bass", root, 1.9, 1.06 * velMul, null);
+          add(bar, 2,  "enemy_bass", "bass", root, 1.6, 0.94 * velMul, null);
+          add(bar, 7,  "enemy_bass", "bass", root, 1.5, 0.90 * velMul, { octUp: true, slideDown: true });
+          add(bar, 10, "enemy_bass", "bass", root, 1.0, 1.04 * velMul, null);
+          add(bar, 11, "enemy_bass", "bass", root, 1.2, 0.94 * velMul, null);
+          add(bar, 14, "enemy_bass", "bass", root, 1.8, 0.96 * velMul, nextRoot !== null ? { slideTo: nextRoot } : { octUp: true, slideDown: true });
+        } else if (style === "stop") {
+          add(bar, 0,  "enemy_bass", "bass", root, 3.4, 1.10 * velMul, null);
+          add(bar, 8,  "enemy_bass", "bass", root, 1.9, 1.00 * velMul, null);
+          add(bar, 10, "enemy_bass", "bass", root, 1.0, 1.04 * velMul, null);
+          add(bar, 11, "enemy_bass", "bass", root, 1.4, 0.94 * velMul, { octUp: true, slideDown: true });
+          add(bar, 14, "enemy_bass", "bass", root, 1.8, 0.96 * velMul, nextRoot !== null ? { slideTo: nextRoot } : null);
+        }
+      }
+
+      // Authentic 4-bar Amen Break with velocity-accented swinging ride bounce & snare_flam chops (180 BPM)
       function addAmenBar(bar, phraseIdx, opts) {
         const cfg = opts || {};
         const soft = !!cfg.soft;
@@ -406,188 +429,287 @@
         const chopEnd = !!cfg.chopEnd;
         const useFlam = !!cfg.flam;
         const extraOpts = soft ? { soft: true } : null;
+        const rideBounce = [0.78, 0, 0.44, 0, 0.72, 0, 0.48, 0, 0.78, 0, 0.44, 0, 0.72, 0, 0.56, 0];
 
         for (let s = 0; s < 16; s += 2) {
           if (phraseIdx === 3 && s === 10 && !soft) continue;
-          const v = (s % 4 === 0 ? 0.68 : 0.50) * velMul;
+          const v = rideBounce[s] * velMul;
           add(bar, s, "enemy_amen", "ride", 51, 1.6, v, extraOpts);
         }
 
         if (phraseIdx === 0 || phraseIdx === 1) {
-          for (const [s, v] of [[0, 1.04], [2, 0.90], [10, 1.00], [11, 0.86]]) {
+          for (const [s, v] of [[0, 1.06], [2, 0.92], [10, 1.02], [11, 0.88]]) {
             add(bar, s, "enemy_amen", "kick", 36, 1.4, v * velMul, extraOpts);
           }
-          add(bar, 4, "enemy_amen", "snare", 38, 1.5, 1.06 * velMul, extraOpts);
+          add(bar, 4, "enemy_amen", "snare", 38, 1.5, 1.08 * velMul, extraOpts);
           if (!chopEnd) {
-            add(bar, 12, "enemy_amen", "snare", 38, 1.5, 1.04 * velMul, extraOpts);
+            add(bar, 12, "enemy_amen", "snare", 38, 1.5, 1.06 * velMul, extraOpts);
             add(bar, 15, "enemy_amen", "ghost", 38, 0.8, 0.46 * velMul, extraOpts);
           }
           add(bar, 7, "enemy_amen", "ghost", 38, 0.8, 0.48 * velMul, extraOpts);
           add(bar, 9, "enemy_amen", "ghost", 38, 0.8, 0.44 * velMul, extraOpts);
         } else if (phraseIdx === 2) {
-          for (const [s, v] of [[0, 1.04], [2, 0.90], [10, 0.98]]) {
+          for (const [s, v] of [[0, 1.06], [2, 0.92], [10, 1.00]]) {
             add(bar, s, "enemy_amen", "kick", 36, 1.4, v * velMul, extraOpts);
           }
-          add(bar, 4, "enemy_amen", "snare", 38, 1.5, 1.06 * velMul, extraOpts);
+          add(bar, 4, "enemy_amen", "snare", 38, 1.5, 1.08 * velMul, extraOpts);
           add(bar, 7, "enemy_amen", "ghost", 38, 0.8, 0.50 * velMul, extraOpts);
           add(bar, 9, "enemy_amen", "ghost", 38, 0.8, 0.46 * velMul, extraOpts);
           if (!chopEnd) {
-            add(bar, 14, "enemy_amen", "snare", 38, 1.5, 1.02 * velMul, extraOpts);
+            add(bar, 14, "enemy_amen", "snare", 38, 1.5, 1.04 * velMul, extraOpts);
           }
         } else {
-          for (const [s, v] of [[2, 0.92], [3, 0.82], [10, 1.02]]) {
+          for (const [s, v] of [[2, 0.94], [3, 0.84], [10, 1.04]]) {
             add(bar, s, "enemy_amen", "kick", 36, 1.4, v * velMul, extraOpts);
           }
           add(bar, 1, "enemy_amen", "ghost", 38, 0.8, 0.44 * velMul, extraOpts);
-          add(bar, 4, "enemy_amen", "snare", 38, 1.5, 1.06 * velMul, extraOpts);
+          add(bar, 4, "enemy_amen", "snare", 38, 1.5, 1.08 * velMul, extraOpts);
           add(bar, 7, "enemy_amen", "ghost", 38, 0.8, 0.50 * velMul, extraOpts);
           add(bar, 9, "enemy_amen", "ghost", 38, 0.8, 0.46 * velMul, extraOpts);
           if (!soft) {
-            add(bar, 10, "enemy_amen", "crash", 49, 5.5, 0.90 * velMul, null);
+            add(bar, 10, "enemy_amen", "crash", 49, 5.5, 0.92 * velMul, null);
           }
           if (!chopEnd) {
-            add(bar, 14, "enemy_amen", "snare", 38, 1.5, 1.04 * velMul, extraOpts);
+            add(bar, 14, "enemy_amen", "snare", 38, 1.5, 1.06 * velMul, extraOpts);
           }
         }
 
         if (chopEnd) {
-          add(bar, 12, "enemy_amen", useFlam ? "snare_flam" : "snare_chop", 38, 0.85, 0.96 * velMul, Object.assign({}, extraOpts, { rate: 0.94 }));
-          add(bar, 13, "enemy_amen", "snare_chop", 38, 0.72, 0.92 * velMul, Object.assign({}, extraOpts, { rate: 1.08 }));
-          add(bar, 14, "enemy_amen", useFlam ? "snare_flam" : "snare_chop", 38, 0.72, 1.04 * velMul, Object.assign({}, extraOpts, { rate: 1.20 }));
-          add(bar, 15, "enemy_amen", "snare_chop", 38, 0.72, 1.10 * velMul, Object.assign({}, extraOpts, { rate: 1.36 }));
+          add(bar, 12, "enemy_amen", useFlam ? "snare_flam" : "snare_chop", 38, 0.85, 0.98 * velMul, Object.assign({}, extraOpts, { rate: 0.94 }));
+          add(bar, 13, "enemy_amen", "snare_chop", 38, 0.72, 0.94 * velMul, Object.assign({}, extraOpts, { rate: 1.08 }));
+          add(bar, 14, "enemy_amen", useFlam ? "snare_flam" : "snare_chop", 38, 0.72, 1.06 * velMul, Object.assign({}, extraOpts, { rate: 1.20 }));
+          add(bar, 15, "enemy_amen", "snare_chop", 38, 0.72, 1.12 * velMul, Object.assign({}, extraOpts, { rate: 1.36 }));
         }
       }
 
       // =====================================================================
-      // INTRO (Bars 0-3): Cathedral Bell & Harp Gliss -> Syncopated Blade -> Flam Drop
+      // INTRO (Bars 0-7, 10.67s): Cathedral Toll -> Ally Entry -> Filtered Amen Swell -> Flam Drop
       // =====================================================================
-      add(0, 0, "enemy_bell", "bell", N("F#4"), 10.0, 0.96, null);
-      addChoir(0, 0, "F#m", 15.0, 0.82, "F#4");
-      addOrgan(0, 0, "F#m", 15.0, 0.82);
-      addHarpPattern(0, "F#m", "gliss", 0.96);
-      add(0, 0, "nature_perc", "timpani", 42, 4.0, 0.80, null);
+      // Bars 0-1: Solemn bells, choir, organ, harp gliss, deep sub-bass drone
+      add(0, 0, "enemy_bell", "bell", N("F#4"), 11.0, 0.96, null);
+      addChoir(0, 0, "F#m", 15.0, 0.80, "F#4");
+      addOrgan(0, 0, "F#m", 15.0, 0.78);
+      addHarpPattern(0, "F#m", "gliss", 0.92);
+      addGrooveBass(0, "F#m", "drone", 0.70, null);
+      add(0, 0, "nature_perc", "timpani", 42, 4.2, 0.80, null);
 
-      add(1, 0, "enemy_bell", "bell", N("C#5"), 10.0, 0.90, null);
-      addChoir(1, 0, "Dmaj7", 15.0, 0.88, "A4");
-      addOrgan(1, 0, "Dmaj7", 15.0, 0.86);
-      addHarpPattern(1, "Dmaj7", "gliss", 0.98);
-      addStrings(1, 8, "Dmaj7", 7.2, 0.62);
+      add(1, 0, "enemy_bell", "bell", N("C#5"), 10.5, 0.90, null);
+      addChoir(1, 0, "Dmaj7", 15.0, 0.84, "A4");
+      addOrgan(1, 0, "Dmaj7", 15.0, 0.82);
+      addHarpPattern(1, "Dmaj7", "gliss", 0.94);
+      addGrooveBass(1, "Dmaj7", "drone", 0.76, null);
+      addStrings(1, 8, "Dmaj7", 7.2, 0.58);
 
-      addChoir(2, 0, "Bm", 14.5, 0.84, "B4");
-      addHarpPattern(2, "Bm", "calm", 1.02);
-      addStrings(2, 0, "Bm", 14.5, 0.68);
-      for (const s of [8, 10, 12, 14]) add(2, s, "nature_perc", "timpani", 42, 1.8, 0.48 + (s - 8) * 0.06, null);
+      // Bars 2-3: Crystal Harp calm waves + spacious expressive Ally entry
+      addChoir(2, 0, "Bm", 14.5, 0.76, "B4");
+      addHarpPattern(2, "Bm", "calm", 0.96);
+      addStrings(2, 0, "Bm", 14.5, 0.64);
       addNotes(2, "ally_lead", [
-        [0,"F#5",3,0.92,{scoop:true}], [3,"A5",1,0.86], [4,"B5",2,0.98], [6,"D6",2,1.00],
-        [8,"C#6",3,0.94], [11,"B5",1,0.88], [12,"F#5",2,0.92], [14,"A5",2,0.96]
-      ], 0.98);
+        [0, "F#5", 6, 0.88, { scoop: true }], [8, "A5", 4, 0.92], [12, "B5", 4, 0.96]
+      ], 0.92);
 
-      addOrgan(3, 0, "C#7", 14.5, 0.92);
-      addChoir(3, 0, "C#7", 14.5, 0.94, "C#5");
-      addBrassFanfare(3, "C#7", "stab", 0.96);
-      addHarpPattern(3, "C#7", "drive", 0.94);
-      add(3, 0, "enemy_amen", "crash", 49, 6.0, 0.80, null);
-      for (let s = 8; s < 12; s++) {
-        add(3, s, "enemy_amen", "snare_chop", 38, 0.75, 0.70 + (s - 8) * 0.07, { soft: true, rate: 0.92 + (s - 8) * 0.05 });
-      }
-      add(3, 12, "enemy_amen", "snare_flam", 38, 0.75, 1.00, { rate: 0.96 });
-      add(3, 13, "enemy_amen", "snare_chop", 38, 0.68, 1.02, { rate: 1.08 });
-      add(3, 14, "enemy_amen", "snare_flam", 38, 0.68, 1.08, { rate: 1.22 });
-      add(3, 15, "enemy_amen", "snare_chop", 38, 0.68, 1.14, { rate: 1.36 });
-      add(3, 12, "enemy_amen", "kick", 36, 1.2, 0.96, null);
-      add(3, 14, "enemy_amen", "kick", 36, 1.2, 0.98, null);
-      for (const s of [12, 13, 14, 15]) add(3, s, "nature_perc", "taiko", 42, 1.1, 0.80 + (s - 12) * 0.07, null);
+      addChoir(3, 0, "C#sus4", 14.5, 0.80, "C#5");
+      addHarpPattern(3, "C#sus4", "calm", 0.98);
+      addStrings(3, 0, "C#sus4", 14.5, 0.68);
+      add(3, 8, "nature_perc", "timpani", 42, 3.0, 0.56, null);
+      add(3, 12, "nature_perc", "timpani", 42, 2.2, 0.68, null);
       addNotes(3, "ally_lead", [
-        [0,"G#5",2,0.98], [2,"B5",1,0.92], [3,"C#6",1,0.96], [4,"E#6",3,1.04,{scoop:true}],
-        [7,"C#6",1,0.94], [8,"B5",2,0.98], [10,"C#6",1,0.96], [11,"D#6",1,1.00],
-        [12,"E#6",2,1.06,{scoop:true}], [14,"G#6",2,1.08]
+        [0, "C#6", 5, 0.94, { scoop: true }], [6, "B5", 2, 0.88], [8, "G#5", 5, 0.92], [14, "A5", 2, 0.90]
+      ], 0.94);
+
+      // Bars 4-5: Filtered Amen Break & deep sub-bass drone enter for momentum swell!
+      addChoir(4, 0, "D", 14.5, 0.86, "A4");
+      addOrgan(4, 0, "D", 14.5, 0.80);
+      addHarpPattern(4, "D", "groove", 0.88);
+      addGrooveBass(4, "D", "drone", 0.86, null);
+      addAmenBar(4, 0, { soft: true, velMul: 0.82 });
+      addStrings(4, 0, "D", 14.5, 0.70);
+      add(4, 0, "nature_perc", "timpani", 42, 3.0, 0.76, null);
+      addNotes(4, "ally_lead", [
+        [0, "A5", 4, 0.96, { scoop: true }], [6, "F#5", 2, 0.90], [8, "D6", 4, 1.00], [12, "C#6", 1, 0.92], [13, "D6", 1, 0.96], [14, "E6", 2, 1.00]
+      ], 0.95);
+
+      addChoir(5, 0, "E", 14.5, 0.92, "B4");
+      addOrgan(5, 0, "E", 14.5, 0.86);
+      addHarpPattern(5, "E", "groove", 0.92);
+      addGrooveBass(5, "E", "drone", 0.94, null);
+      addAmenBar(5, 1, { soft: true, velMul: 0.94 });
+      addStrings(5, 0, "E", 14.5, 0.74);
+      add(5, 0, "nature_perc", "timpani", 42, 2.4, 0.80, null);
+      add(5, 8, "nature_perc", "taiko", 42, 2.0, 0.72, null);
+      addNotes(5, "ally_lead", [
+        [0, "E6", 4, 1.02, { scoop: true }], [4, "B5", 4, 0.94], [8, "G#5", 2, 0.92], [11, "B5", 1, 0.94], [12, "E6", 4, 1.04]
+      ], 0.96);
+
+      // Bars 6-7: Brass awakening & huge flam drop into Section A!
+      add(6, 0, "enemy_bell", "bell", N("B4"), 9.0, 0.92, null);
+      addChoir(6, 0, "Bm", 14.5, 0.94, "B4");
+      addOrgan(6, 0, "Bm", 14.5, 0.90);
+      addBrassFanfare(6, "Bm", "stab", 0.88);
+      addHarpPattern(6, "Bm", "groove", 0.96);
+      addGrooveBass(6, "Bm", "bounce", 0.96, "C#7");
+      addAmenBar(6, 2, { soft: true, velMul: 1.02 });
+      addStrings(6, 0, "Bm", 14.5, 0.78);
+      add(6, 0, "nature_perc", "timpani", 42, 2.6, 0.84, null);
+      addNotes(6, "ally_lead", [
+        [0, "F#6", 5, 1.04, { scoop: true }], [6, "D6", 2, 0.96], [8, "B5", 2, 0.94], [10, "C#6", 1, 0.96], [11, "D6", 1, 0.98], [12, "F#6", 4, 1.06]
+      ], 0.96);
+
+      addChoir(7, 0, "C#7", 14.5, 0.98, "C#5");
+      addOrgan(7, 0, "C#7", 14.5, 0.96);
+      addBrassFanfare(7, "C#7", "fanfare", 0.98);
+      addHarpPattern(7, "C#7", "groove", 0.98);
+      addGrooveBass(7, "C#7", "drone", 1.00, null);
+      add(7, 0, "enemy_amen", "crash", 49, 6.0, 0.88, null);
+      for (let s = 8; s < 12; s++) {
+        add(7, s, "enemy_amen", "snare_chop", 38, 0.75, 0.72 + (s - 8) * 0.07, { soft: true, rate: 0.92 + (s - 8) * 0.05 });
+      }
+      add(7, 12, "enemy_amen", "snare_flam", 38, 0.75, 1.04, { rate: 0.96 });
+      add(7, 13, "enemy_amen", "snare_chop", 38, 0.68, 1.04, { rate: 1.08 });
+      add(7, 14, "enemy_amen", "snare_flam", 38, 0.68, 1.10, { rate: 1.22 });
+      add(7, 15, "enemy_amen", "snare_chop", 38, 0.68, 1.16, { rate: 1.36 });
+      add(7, 12, "enemy_amen", "kick", 36, 1.2, 0.98, null);
+      add(7, 14, "enemy_amen", "kick", 36, 1.2, 1.02, null);
+      for (const s of [12, 13, 14, 15]) add(7, s, "nature_perc", "taiko", 42, 1.1, 0.82 + (s - 12) * 0.07, null);
+      addNotes(7, "ally_lead", [
+        [0, "G#5", 3, 0.98], [3, "B5", 1, 0.96], [4, "C#6", 4, 1.04, { scoop: true }], [9, "E#6", 2, 1.02], [11, "G#6", 1, 1.04], [12, "E#6", 2, 1.06], [14, "G#6", 2, 1.10]
       ], 0.98);
 
       // =====================================================================
-      // SECTION A (Bars 4-11): 壮麗降臨 — Organ Toccata + Harp Drive + Syncopated Lead
-      // (Bar 4 step 0 keeps bold F#5 dur=6 for Piano decay check!)
+      // SECTION A (Bars 8-15): 壮麗降臨 — Full Groove Enters!
+      // Balanced Ally phrasing ("時に激しく、時に緩やかに"): long singing holds + agile bursts + rests
+      // (Bar 8 step 0 keeps bold F#5 dur=6 for Piano decay check!)
       // =====================================================================
       const secAChords = ["F#m", "D", "E", "C#m", "D", "Bm", "C#sus4", "C#7"];
       const secATops   = ["F#4", "A4", "G#4", "C#5", "A4", "B4", "C#5", "C#5"];
       const secAAlly = [
-        [[0,"F#5",6,1.06,{scoop:true}],[6,"G#5",1,0.94],[7,"A5",1,0.98],[8,"C#6",3,1.06],[11,"B5",1,0.94],[12,"A5",2,1.00],[14,"G#5",2,0.96]],
-        [[0,"A5",3,1.02],[3,"D6",1,1.00],[4,"F#6",2,1.08,{scoop:true}],[6,"E6",1,0.98],[7,"D6",1,0.96],[8,"C#6",3,1.00],[11,"A5",1,0.94],[12,"F#5",2,0.98],[14,"A5",2,1.00]],
-        [[0,"B5",2,1.04],[2,"G#5",1,0.94],[3,"B5",1,0.98],[4,"E6",3,1.08,{scoop:true}],[7,"D#6",1,0.98],[8,"B5",2,1.00],[10,"G#5",2,0.96],[13,"B5",1,0.96],[14,"E6",2,1.06]],
-        [[0,"C#6",3,1.06],[3,"B5",1,0.96],[4,"G#5",2,0.98],[6,"E5",2,0.94],[8,"G#5",1,0.94],[9,"A5",1,0.96],[10,"B5",2,1.00],[12,"C#6",2,1.04],[14,"E6",2,1.06]],
-        [[0,"F#6",3,1.10,{scoop:true}],[3,"E6",1,1.00],[4,"D6",2,1.02],[6,"A5",1,0.96],[7,"B5",1,0.98],[8,"D6",4,1.08,{scoop:true}],[12,"C#6",1,0.98],[13,"D6",1,1.00],[14,"E6",2,1.04]],
-        [[0,"D6",2,1.04],[2,"B5",1,0.96],[3,"F#5",1,0.94],[4,"B5",2,1.00],[6,"D6",2,1.06],[8,"F#6",3,1.10,{scoop:true}],[11,"E6",1,1.00],[12,"D6",2,1.02],[14,"B5",2,0.98]],
-        [[0,"C#6",3,1.06],[3,"D6",1,1.00],[4,"C#6",2,1.02],[6,"B5",2,0.98],[8,"A5",2,0.98],[10,"G#5",1,0.96],[11,"A5",1,0.98],[12,"B5",3,1.02],[15,"C#6",1,1.00]],
-        [[0,"G#5",2,1.00],[2,"B5",1,0.96],[3,"C#6",1,1.00],[4,"E#6",2,1.06,{scoop:true}],[6,"C#6",2,1.00],[9,"B5",1,0.98],[10,"C#6",2,1.04],[12,"E#6",3,1.08]]
+        [[0,"F#5",6,1.06,{scoop:true}],[8,"C#6",4,1.06],[12,"B5",1,0.94],[13,"A5",1,0.96],[14,"G#5",2,0.98]],
+        [[0,"A5",4,1.02],[6,"D6",2,1.02],[8,"F#6",4,1.08,{scoop:true}],[12,"E6",2,1.00],[14,"C#6",2,0.96]],
+        [[0,"B5",2,1.02],[2,"G#5",1,0.92],[3,"B5",1,0.98],[4,"E6",5,1.08,{scoop:true}],[11,"D#6",1,0.98],[12,"B5",4,1.00]],
+        [[0,"C#6",6,1.06],[8,"G#5",2,0.96],[10,"B5",2,1.00],[12,"C#6",1,1.02],[13,"D#6",1,1.04],[14,"E6",2,1.08]],
+        [[0,"F#6",5,1.10,{scoop:true}],[6,"E6",2,1.00],[8,"D6",4,1.06],[14,"A5",2,0.96]],
+        [[0,"D6",2,1.04],[2,"B5",1,0.96],[3,"F#5",1,0.94],[4,"B5",4,1.00],[8,"F#6",4,1.10,{scoop:true}],[13,"E6",1,1.00],[14,"D6",2,1.02]],
+        [[0,"C#6",6,1.06],[8,"B5",2,0.98],[10,"G#5",2,0.96],[12,"B5",4,1.04]],
+        [[0,"G#5",2,1.00],[2,"B5",1,0.96],[3,"C#6",1,1.00],[4,"E#6",3,1.08,{scoop:true}],[8,"C#6",2,1.02],[11,"E#6",1,1.06],[12,"G#6",3,1.10]]
       ];
 
       for (let i = 0; i < 8; i++) {
-        const bar = 4 + i;
+        const bar = 8 + i;
         const ch = secAChords[i];
-        addChoir(bar, 0, ch, 14.5, i === 0 || i === 4 ? 0.98 : 0.90, secATops[i]);
-        addOrganToccata(bar, ch, i === 0 || i === 4 ? 0.96 : 0.88);
-        addBrassFanfare(bar, ch, i % 4 === 0 ? "fanfare" : "stab", i === 0 || i === 4 ? 1.00 : 0.90);
+        const nextCh = i < 7 ? secAChords[i + 1] : "Bm";
+        addChoir(bar, 0, ch, 14.5, i === 0 || i === 4 ? 0.96 : 0.88, secATops[i]);
+        addOrganToccata(bar, ch, i === 0 || i === 4 ? 0.94 : 0.86);
+        addBrassFanfare(bar, ch, i % 4 === 0 ? "fanfare" : "stab", i === 0 || i === 4 ? 0.96 : 0.86);
         if (i === 0 || i === 4) {
-          add(bar, 0, "enemy_bell", "bell", N(i === 0 ? "F#4" : "C#5"), 8.5, 0.92, null);
-          add(bar, 0, "enemy_amen", "crash", 49, 6.0, 0.92, null);
+          add(bar, 0, "enemy_bell", "bell", N(i === 0 ? "F#4" : "C#5"), 8.5, 0.90, null);
+          add(bar, 0, "enemy_amen", "crash", 49, 6.0, 0.90, null);
         }
-        addReeseBass(bar, ch, "drive", 1.00);
-        addAmenBar(bar, i % 4, { velMul: i === 7 ? 1.06 : 1.00, chopEnd: (i === 7), flam: (i === 7) });
+        addGrooveBass(bar, ch, "bounce", 0.98, nextCh);
+        addAmenBar(bar, i % 4, { velMul: i === 7 ? 1.04 : 0.98, chopEnd: (i === 7), flam: (i === 7) });
 
         addStrings(bar, 0, ch, 7.0, 0.72);
         addStrings(bar, 8, ch, 7.0, 0.68);
-        addHarpPattern(bar, ch, (i === 0 || i === 4) ? "gliss" : "drive", 0.94);
+        addHarpPattern(bar, ch, (i === 0 || i === 4) ? "gliss" : "groove", 0.94);
         add(bar, 0, "nature_perc", "timpani", 42, 3.0, 0.84, null);
         add(bar, 8, "nature_perc", "taiko", 42, 2.2, 0.78, null);
-        addNotes(bar, "ally_lead", secAAlly[i], 0.94);
+        addNotes(bar, "ally_lead", secAAlly[i], 0.96);
       }
 
       // =====================================================================
-      // SECTION B (Bars 12-19): 静寂と祈り — Harp Cascade Calm -> Filtered Amen Swell
-      // Bars 12-15 (B_calm): NO Amen Break, NO Bass, NO Brass, NO Organ!
+      // SECTION A' (Bars 16-23): 猛攻加速 — NEW Surging Peak BEFORE the Calm Drop!
+      // Harmonic lift: Bm -> E -> A -> D -> Bm -> C#m -> D -> C#7
+      // =====================================================================
+      const secA2Chords = ["Bm", "E", "A", "D", "Bm", "C#m", "D", "C#7"];
+      const secA2Tops   = ["B4", "G#4", "C#5", "D5", "B4", "C#5", "D5", "E#5"];
+      const secA2Ally = [
+        [[0,"D6",4,1.08,{scoop:true}],[4,"B5",1,0.98],[5,"D6",1,1.04],[6,"F#6",2,1.10],[8,"F#6",5,1.12,{scoop:true}],[14,"E6",2,1.04]],
+        [[0,"E6",3,1.08],[3,"G#6",1,1.12],[4,"B5",2,0.98],[6,"E6",2,1.08],[8,"G#6",4,1.14,{scoop:true}],[12,"F#6",1,1.06],[13,"E6",1,1.04],[14,"B5",2,1.00]],
+        [[0,"C#6",6,1.10,{scoop:true}],[8,"A5",2,1.00],[10,"C#6",2,1.06],[12,"E6",2,1.10],[14,"A5",2,1.00]],
+        [[0,"D6",2,1.06],[2,"F#6",1,1.10],[3,"A5",1,1.00],[4,"D6",4,1.10,{scoop:true}],[8,"F#6",3,1.12],[11,"E6",1,1.04],[12,"D6",4,1.06]],
+        [[0,"B5",3,1.04],[3,"D6",1,1.06],[4,"F#6",4,1.12,{scoop:true}],[9,"D6",1,1.02],[10,"E6",2,1.06],[12,"F#6",2,1.10],[14,"D6",2,1.04]],
+        [[0,"G#6",5,1.14,{scoop:true}],[6,"E6",2,1.06],[8,"C#6",2,1.02],[10,"E6",1,1.06],[11,"F#6",1,1.10],[12,"G#6",4,1.14]],
+        [[0,"F#6",4,1.12,{scoop:true}],[4,"D6",2,1.04],[6,"A5",2,1.00],[8,"D6",2,1.06],[10,"F#6",2,1.12],[12,"E6",1,1.06],[13,"D6",1,1.04],[14,"F#6",2,1.10]],
+        [[0,"G#6",4,1.14,{scoop:true}],[4,"E#6",2,1.08],[6,"C#6",2,1.04],[8,"G#6",4,1.14,{scoop:true}],[12,"E#6",3,1.08]] // cleanly resolves into B calm!
+      ];
+
+      for (let i = 0; i < 8; i++) {
+        const bar = 16 + i;
+        const ch = secA2Chords[i];
+        const nextCh = i < 7 ? secA2Chords[i + 1] : null;
+        addChoir(bar, 0, ch, 14.8, 1.00 + (i >= 4 ? 0.04 : 0), secA2Tops[i]);
+        addOrganToccata(bar, ch, 0.96 + (i >= 4 ? 0.04 : 0));
+        addBrassFanfare(bar, ch, i % 4 === 0 ? "fanfare" : "stab", i % 4 === 0 ? 1.04 : 0.98);
+        if (i === 0 || i === 4) {
+          add(bar, 0, "enemy_bell", "bell", N(i === 0 ? "B4" : "F#4"), 9.5, 0.98, null);
+          add(bar, 0, "enemy_amen", "crash", 49, 6.2, 0.98, null);
+        }
+        addGrooveBass(bar, ch, "bounce", 1.04 + (i >= 4 ? 0.04 : 0), nextCh);
+        addAmenBar(bar, i % 4, {
+          velMul: i >= 4 ? 1.08 : 1.06,
+          chopEnd: (i === 3 || i === 7),
+          flam: (i === 3 || i === 7)
+        });
+
+        addStrings(bar, 0, ch, 7.2, 0.82);
+        addStrings(bar, 8, ch, 7.2, 0.80);
+        addHarpPattern(bar, ch, (i === 0 || i === 4) ? "gliss" : "groove", 0.98);
+        for (const s of [0, 8]) {
+          add(bar, s, "nature_perc", "timpani", 42, 2.8, 0.90, null);
+        }
+        add(bar, 8, "nature_perc", "taiko", 42, 2.2, 0.88, null);
+        if (i === 3 || i === 7) {
+          for (const s of [12, 14]) add(bar, s, "nature_perc", "taiko", 42, 1.4, 0.86, null);
+        }
+        addNotes(bar, "ally_lead", secA2Ally[i], 0.98);
+      }
+
+      // =====================================================================
+      // SECTION B (Bars 24-31): 静寂と祈り — Pure Cathedral Calm -> Filtered Amen Swell
+      // Bars 24-27 (B_calm): NO Amen Break, NO Bass, NO Brass, NO Organ!
       // =====================================================================
       const secBCalmChords = ["A", "E", "F#m", "D"];
       const secBCalmAlly = [
-        [[0,"E5",6,0.82,{scoop:true}],[6,"C#5",2,0.72],[9,"E5",2,0.76],[11,"A5",3,0.84],[14,"G#5",2,0.76]],
-        [[0,"G#5",5,0.82],[5,"A5",1,0.74],[6,"B5",2,0.80],[8,"E6",4,0.86,{scoop:true}],[12,"B5",2,0.76],[14,"G#5",2,0.72]],
-        [[0,"A5",3,0.82,{scoop:true}],[3,"G#5",1,0.74],[4,"F#5",4,0.80],[8,"C#6",5,0.86,{scoop:true}],[13,"B5",1,0.74],[14,"A5",2,0.76]],
-        [[0,"F#5",6,0.82],[6,"A5",2,0.76],[9,"F#5",2,0.72],[11,"E5",2,0.70],[13,"D5",3,0.68]]
+        [[0,"E5",6,0.82,{scoop:true}],[8,"A5",4,0.84],[13,"G#5",3,0.74]],
+        [[0,"G#5",6,0.82],[8,"E6",5,0.86,{scoop:true}],[14,"B5",2,0.74]],
+        [[0,"A5",4,0.82,{scoop:true}],[4,"F#5",4,0.78],[8,"C#6",6,0.86,{scoop:true}]],
+        [[0,"F#5",6,0.82],[8,"D5",3,0.74],[11,"E5",2,0.72],[13,"F#5",3,0.70]]
       ];
       for (let i = 0; i < 4; i++) {
-        const bar = 12 + i;
+        const bar = 24 + i;
         const ch = secBCalmChords[i];
-        addChoir(bar, 0, ch, 15.0, 0.28);
+        addChoir(bar, 0, ch, 15.0, 0.26);
         if (i === 0 || i === 2) {
-          add(bar, 0, "enemy_bell", "bell", N(i === 0 ? "A4" : "F#4"), 11.0, 0.36, null);
+          add(bar, 0, "enemy_bell", "bell", N(i === 0 ? "A4" : "F#4"), 11.0, 0.34, null);
         }
-        addStrings(bar, 0, ch, 14.5, 0.36);
-        addHarpPattern(bar, ch, "calm", 0.78);
+        addStrings(bar, 0, ch, 14.5, 0.34);
+        addHarpPattern(bar, ch, i === 0 ? "gliss" : "calm", 0.76);
         addNotes(bar, "ally_lead", secBCalmAlly[i], 0.72);
       }
 
       const secBBuildChords = ["Bm", "C#m", "D", "C#7"];
       const secBBuildAlly = [
-        [[0,"D5",2,0.88],[2,"F#5",1,0.86],[3,"B5",1,0.90],[4,"A5",2,0.92],[6,"B5",2,0.94],[8,"D6",3,0.98,{scoop:true}],[11,"C#6",1,0.92],[12,"B5",2,0.92],[14,"A5",2,0.90]],
-        [[0,"G#5",2,0.92],[2,"B5",2,0.94],[4,"C#6",3,0.98],[7,"B5",1,0.92],[8,"E6",2,1.02,{scoop:true}],[10,"C#6",1,0.94],[11,"B5",1,0.92],[12,"G#5",2,0.92],[14,"C#6",2,0.98]],
-        [[0,"A5",2,0.96],[2,"D6",1,0.98],[3,"E6",1,1.00],[4,"F#6",3,1.06,{scoop:true}],[7,"E6",1,0.98],[8,"D6",2,1.00],[10,"F#6",2,1.04],[12,"A5",1,0.96],[13,"B5",1,0.98],[14,"D6",2,1.02]],
-        [[0,"C#6",2,1.02],[2,"B5",1,0.98],[3,"C#6",1,1.02],[4,"E#6",2,1.06],[6,"G#6",2,1.08,{scoop:true}],[8,"E#6",2,1.04],[10,"C#6",1,1.00],[11,"E#6",1,1.04],[12,"G#6",3,1.10]]
+        [[0,"D5",4,0.88],[4,"F#5",2,0.86],[6,"B5",2,0.92],[8,"D6",5,0.98,{scoop:true}],[14,"C#6",2,0.92]],
+        [[0,"G#5",4,0.92],[4,"C#6",3,0.98],[8,"E6",4,1.02,{scoop:true}],[12,"C#6",1,0.94],[13,"D#6",1,0.98],[14,"E6",2,1.02]],
+        [[0,"F#6",4,1.06,{scoop:true}],[6,"D6",2,1.00],[8,"A5",2,0.96],[10,"D6",2,1.02],[12,"F#6",4,1.08]],
+        [[0,"C#6",2,1.02],[2,"E#6",2,1.06],[4,"G#6",4,1.10,{scoop:true}],[9,"E#6",1,1.02],[10,"C#6",2,1.04],[12,"G#6",3,1.12]]
       ];
       for (let i = 0; i < 4; i++) {
-        const bar = 16 + i;
+        const bar = 28 + i;
         const ch = secBBuildChords[i];
         const grow = 0.56 + i * 0.14;
         addChoir(bar, 0, ch, 14.5, grow);
         addOrgan(bar, 0, ch, 14.0, 0.54 + i * 0.14);
+        addGrooveBass(bar, ch, "drone", 0.58 + i * 0.15, null);
         if (i >= 2) {
-          addBrassFanfare(bar, ch, "stab", 0.66 + (i - 2) * 0.24);
-          addReeseBass(bar, ch, "sustain", 0.68 + (i - 2) * 0.28);
+          addBrassFanfare(bar, ch, "stab", 0.68 + (i - 2) * 0.24);
         }
         if (i < 2) {
-          addAmenBar(bar, i, { soft: true, velMul: 0.80 + i * 0.12 });
+          addAmenBar(bar, i, { soft: true, velMul: 0.78 + i * 0.14 });
         } else if (i === 2) {
-          addAmenBar(bar, 2, { soft: true, velMul: 0.98 });
+          addAmenBar(bar, 2, { soft: true, velMul: 1.00 });
           for (let s = 0; s < 16; s += 2) add(bar, s, "nature_perc", "timpani", 42, 1.8, 0.54 + s * 0.025, null);
         } else {
-          add(bar, 0, "enemy_amen", "kick", 36, 1.4, 1.00, { soft: true });
+          add(bar, 0, "enemy_amen", "kick", 36, 1.4, 1.02, { soft: true });
           add(bar, 4, "enemy_amen", "snare", 38, 1.2, 1.00, { soft: true });
           for (let s = 8; s < 12; s++) {
             add(bar, s, "enemy_amen", "snare_chop", 38, 0.70, 0.82 + (s - 8) * 0.06, { soft: true, rate: 0.90 + (s - 8) * 0.05 });
@@ -599,42 +721,43 @@
           for (let s = 8; s < 16; s++) add(bar, s, "nature_perc", "taiko", 42, 0.9, 0.60 + (s - 8) * 0.06, null);
         }
         addStrings(bar, 0, ch, 14.0, 0.54 + i * 0.10);
-        addHarpPattern(bar, ch, i < 2 ? "calm" : "drive", 0.84 + i * 0.06);
+        addHarpPattern(bar, ch, i < 2 ? "calm" : "groove", 0.84 + i * 0.06);
         addNotes(bar, "ally_lead", secBBuildAlly[i], 0.94);
       }
 
       // =====================================================================
-      // SECTION C (Bars 20-27): 断罪ブレイク — Chopped Amen Flams & Stop-Time Harp Gliss!
+      // SECTION C (Bars 32-39): 断罪ブレイク — Chopped Amen Flams & Stop-Time Harp Gliss!
       // =====================================================================
       const secCChords = ["F#m", "D", "Bm", "C#7", "D", "E", "Bm", "C#7"];
       const secCAlly = [
-        [[0,"F#5",2,1.04],[2,"A5",1,0.96],[3,"C#6",1,1.02],[5,"B5",1,0.96],[6,"A5",2,1.00],[8,"F#6",3,1.10,{scoop:true}],[11,"E6",1,1.00],[12,"C#6",2,1.02],[14,"B5",2,0.98]],
-        [[0,"D6",2,1.06],[3,"C#6",1,0.98],[4,"A5",2,1.00],[6,"F#5",1,0.94],[7,"A5",1,0.98],[8,"D6",2,1.04],[10,"F#6",2,1.08],[13,"E6",1,1.00],[14,"D6",2,1.02]],
-        [[0,"B5",4,1.10,{scoop:true}],[5,"D6",1,1.02],[6,"F#6",2,1.08],[8,"B5",1,0.98],[9,"D6",1,1.02],[10,"F#6",2,1.10],[12,"E6",2,1.04],[14,"D6",2,1.02]],
-        [[0,"E#6",3,1.08,{scoop:true}],[3,"C#6",1,1.00],[4,"B5",2,1.00],[6,"G#5",2,0.98],[9,"B5",1,0.98],[10,"C#6",2,1.04],[12,"E#6",2,1.08],[14,"C#6",2,1.00]],
-        [[0,"A5",2,1.04],[2,"D6",1,1.02],[3,"F#6",1,1.08],[5,"E6",1,1.00],[6,"D6",2,1.02],[8,"F#6",3,1.10,{scoop:true}],[11,"D6",1,1.00],[12,"A5",2,1.00],[14,"D6",2,1.04]],
-        [[0,"E6",2,1.08],[2,"B5",1,0.98],[3,"G#5",1,0.96],[4,"B5",2,1.00],[6,"E6",2,1.08],[8,"G#6",3,1.12,{scoop:true}],[11,"F#6",1,1.04],[12,"E6",2,1.06],[14,"B5",2,1.00]],
-        [[0,"F#6",4,1.12,{scoop:true}],[5,"D6",1,1.02],[6,"B5",2,1.00],[8,"D6",1,1.02],[9,"F#6",1,1.08],[10,"B5",2,1.02],[12,"D6",2,1.06],[14,"F#6",2,1.10]],
-        [[0,"C#6",2,1.06],[2,"E#6",1,1.06],[3,"G#6",1,1.12],[4,"E#6",2,1.08],[6,"C#6",2,1.02],[8,"G#6",2,1.12,{scoop:true}],[10,"E#6",2,1.08],[12,"C#6",3,1.04]]
+        [[0,"F#5",3,1.04],[3,"A5",1,0.98],[4,"C#6",4,1.06],[9,"B5",1,0.96],[10,"A5",2,1.00],[12,"F#6",4,1.10,{scoop:true}]],
+        [[0,"D6",4,1.06],[6,"A5",2,0.98],[8,"D6",2,1.04],[10,"F#6",2,1.08],[12,"E6",1,1.00],[13,"D6",1,1.00],[14,"C#6",2,1.02]],
+        [[0,"B5",6,1.10,{scoop:true}],[8,"D6",1,1.02],[9,"E6",1,1.04],[10,"F#6",2,1.10],[12,"E6",4,1.04]],
+        [[0,"E#6",4,1.08,{scoop:true}],[6,"C#6",2,1.00],[8,"G#5",2,0.96],[10,"B5",2,1.02],[12,"E#6",4,1.08]],
+        [[0,"A5",2,1.02],[2,"D6",1,1.02],[3,"F#6",1,1.08],[4,"D6",4,1.04],[8,"F#6",5,1.10,{scoop:true}],[14,"D6",2,1.02]],
+        [[0,"E6",4,1.08],[6,"B5",2,0.98],[8,"G#6",4,1.12,{scoop:true}],[12,"F#6",1,1.04],[13,"E6",1,1.04],[14,"B5",2,1.00]],
+        [[0,"F#6",6,1.12,{scoop:true}],[8,"D6",1,1.02],[9,"F#6",1,1.08],[10,"B5",2,1.02],[12,"F#6",4,1.10]],
+        [[0,"C#6",2,1.06],[2,"E#6",1,1.06],[3,"G#6",1,1.12],[4,"E#6",4,1.08],[8,"G#6",3,1.12,{scoop:true}],[12,"C#6",3,1.04]]
       ];
       for (let i = 0; i < 8; i++) {
-        const bar = 20 + i;
+        const bar = 32 + i;
         const ch = secCChords[i];
+        const nextCh = i < 7 ? secCChords[i + 1] : "F#m";
         const isStop = (i === 2 || i === 6);
 
         if (isStop) {
           add(bar, 0, "enemy_bell", "bell", N(i === 2 ? "B4" : "F#4"), 9.0, 0.98, null);
           add(bar, 0, "enemy_amen", "crash", 49, 6.0, 0.98, null);
-          add(bar, 0, "enemy_amen", "kick", 36, 1.5, 1.10, null);
+          add(bar, 0, "enemy_amen", "kick", 36, 1.5, 1.12, null);
           addBrass(bar, 0, ch, 3.2, 1.10);
           addOrgan(bar, 0, ch, 3.2, 1.00);
           addChoir(bar, 0, ch, 3.2, 0.98);
-          addReeseBass(bar, ch, "stop", 1.04);
+          addGrooveBass(bar, ch, "stop", 1.06, nextCh);
           add(bar, 0, "nature_perc", "timpani", 42, 3.2, 0.96, null);
           addHarpPattern(bar, ch, "gliss", 1.04);
-          add(bar, 8, "enemy_amen", "snare_flam", 38, 0.72, 1.02, { rate: 0.92 });
-          add(bar, 9, "enemy_amen", "snare_chop", 38, 0.65, 0.96, { rate: 1.06 });
-          add(bar, 10, "enemy_amen", "kick", 36, 1.3, 1.04, null);
+          add(bar, 8, "enemy_amen", "snare_flam", 38, 0.72, 1.04, { rate: 0.92 });
+          add(bar, 9, "enemy_amen", "snare_chop", 38, 0.65, 0.98, { rate: 1.06 });
+          add(bar, 10, "enemy_amen", "kick", 36, 1.3, 1.06, null);
           add(bar, 11, "enemy_amen", "snare_chop", 38, 0.65, 1.04, { rate: 1.18 });
           add(bar, 12, "enemy_amen", "snare_flam", 38, 1.2, 1.08, { rate: 1.04 });
           add(bar, 14, "enemy_amen", "snare_chop", 38, 0.68, 1.08, { rate: 1.28 });
@@ -646,14 +769,14 @@
           addChoir(bar, 0, ch, 14.5, 0.94);
           addOrganToccata(bar, ch, 0.92);
           addBrassFanfare(bar, ch, "stab", 0.98);
-          addReeseBass(bar, ch, "chop", 1.04);
+          addGrooveBass(bar, ch, "chop", 1.04, nextCh);
           addAmenBar(bar, i % 4, { velMul: 1.04, chopEnd: (i === 1 || i === 3 || i === 5 || i === 7), flam: (i === 1 || i === 3 || i === 5 || i === 7) });
           if (i === 0 || i === 4) {
             add(bar, 0, "enemy_amen", "crash", 49, 5.5, 0.94, null);
           }
           addStrings(bar, 0, ch, 7.0, 0.70);
           addStrings(bar, 8, ch, 7.0, 0.68);
-          addHarpPattern(bar, ch, "drive", 0.92);
+          addHarpPattern(bar, ch, "groove", 0.92);
           add(bar, 0, "nature_perc", "timpani", 42, 2.4, 0.86, null);
           add(bar, 8, "nature_perc", "taiko", 42, 2.0, 0.84, null);
         }
@@ -661,69 +784,70 @@
       }
 
       // =====================================================================
-      // SECTION D (Bars 28-35): 終焉交響 — Grand Full-Power Climax!
-      // (Bar 35 keeps Beat-4 cathedral reverb breath for seamless loop seam)
+      // SECTION D (Bars 40-47): 終焉交響 — Grand Full-Power Climax!
+      // (Bar 47 keeps Beat-4 cathedral reverb breath for seamless loop seam)
       // =====================================================================
       const secDChords = ["F#m", "D", "E", "A", "D", "Bm", "C#7", "C#7"];
       const secDTops   = ["F#4", "A4", "G#4", "C#5", "A4", "B4", "C#5", "C#5"];
       const secDAlly = [
-        [[0,"F#5",3,1.08,{scoop:true}],[3,"A5",1,1.02],[4,"C#6",2,1.06],[6,"F#6",2,1.12],[8,"E6",2,1.06],[10,"C#6",1,1.02],[11,"A5",1,1.00],[12,"F#6",2,1.12],[14,"E6",2,1.06]],
-        [[0,"D6",3,1.10],[3,"E6",1,1.04],[4,"F#6",2,1.12,{scoop:true}],[6,"A5",2,1.02],[8,"D6",2,1.06],[10,"F#6",2,1.12],[12,"E6",1,1.04],[13,"D6",1,1.02],[14,"A5",2,1.02]],
-        [[0,"E6",2,1.10,{scoop:true}],[2,"G#6",2,1.14],[4,"E6",2,1.08],[6,"B5",2,1.02],[8,"G#6",3,1.14,{scoop:true}],[11,"F#6",1,1.06],[12,"E6",2,1.08],[14,"B5",2,1.02]],
-        [[0,"C#6",2,1.08],[2,"A5",1,1.02],[3,"C#6",1,1.06],[4,"E6",3,1.12,{scoop:true}],[7,"D6",1,1.02],[8,"C#6",2,1.06],[10,"E6",2,1.12],[12,"A5",2,1.02],[14,"C#6",2,1.08]],
-        [[0,"F#6",3,1.12,{scoop:true}],[3,"E6",1,1.04],[4,"D6",2,1.06],[6,"A5",2,1.02],[8,"F#6",2,1.12],[10,"E6",1,1.04],[11,"D6",1,1.02],[12,"C#6",2,1.04],[14,"D6",2,1.08]],
-        [[0,"B5",2,1.08],[2,"D6",1,1.04],[3,"F#6",1,1.12],[4,"D6",2,1.06],[6,"B5",2,1.02],[8,"F#6",3,1.14,{scoop:true}],[11,"E6",1,1.06],[12,"D6",2,1.06],[14,"B5",2,1.02]],
-        [[0,"C#6",2,1.10],[2,"E#6",1,1.08],[3,"G#6",1,1.14],[4,"E#6",2,1.10],[6,"C#6",2,1.04],[8,"G#6",3,1.14,{scoop:true}],[11,"E#6",1,1.08],[12,"C#6",2,1.06],[14,"E#6",2,1.10]],
-        [[0,"F#6",2,1.14,{scoop:true}],[2,"E#6",1,1.08],[3,"C#6",1,1.06],[4,"G#6",2,1.14],[6,"E#6",2,1.10],[8,"G#6",3,1.14,{scoop:true}]] // ends cleanly at step 11!
+        [[0,"F#5",4,1.08,{scoop:true}],[4,"C#6",2,1.06],[6,"F#6",2,1.12],[8,"E6",4,1.08],[12,"C#6",1,1.02],[13,"E6",1,1.06],[14,"F#6",2,1.12]],
+        [[0,"D6",5,1.10],[6,"A5",2,1.02],[8,"D6",2,1.06],[10,"F#6",2,1.12],[12,"E6",4,1.06]],
+        [[0,"E6",2,1.10,{scoop:true}],[2,"G#6",2,1.14],[4,"E6",4,1.08],[8,"G#6",4,1.14,{scoop:true}],[12,"F#6",1,1.06],[13,"E6",1,1.06],[14,"B5",2,1.02]],
+        [[0,"C#6",6,1.10],[8,"E6",2,1.08],[10,"C#6",2,1.06],[12,"A5",2,1.02],[14,"C#6",2,1.08]],
+        [[0,"F#6",4,1.12,{scoop:true}],[4,"D6",2,1.06],[6,"A5",2,1.02],[8,"F#6",4,1.12],[12,"E6",1,1.06],[13,"D6",1,1.04],[14,"F#6",2,1.10]],
+        [[0,"B5",2,1.06],[2,"D6",1,1.04],[3,"F#6",1,1.12],[4,"D6",4,1.06],[8,"F#6",5,1.14,{scoop:true}],[14,"D6",2,1.04]],
+        [[0,"C#6",4,1.10],[4,"E#6",2,1.08],[6,"G#6",2,1.14],[8,"G#6",4,1.14,{scoop:true}],[12,"E#6",2,1.08],[14,"C#6",2,1.06]],
+        [[0,"F#6",4,1.14,{scoop:true}],[4,"G#6",2,1.14],[6,"E#6",2,1.10],[8,"G#6",3,1.14,{scoop:true}]] // ends cleanly at step 11!
       ];
 
       for (let i = 0; i < 8; i++) {
-        const bar = 28 + i;
+        const bar = 40 + i;
         const ch = secDChords[i];
+        const nextCh = i < 7 ? secDChords[i + 1] : null;
         if (i === 7) {
-          // Dramatic Beat-3 tutti Amen chop stab -> Beat-4 cathedral reverb breath into Bar 4!
-          addChoir(bar, 0, ch, 11.0, 1.04, secDTops[i]);
-          addOrgan(bar, 0, ch, 7.4, 1.00);
-          addOrgan(bar, 8, ch, 3.4, 1.02);
-          addBrass(bar, 0, ch, 4.5, 1.08);
-          addBrass(bar, 8, ch, 3.2, 1.08);
-          const root = N(CHORDS[ch].bass);
-          add(bar, 0, "enemy_bass", "bass", root + 12, 3.0, 1.08, null);
-          add(bar, 3, "enemy_bass", "bass", root + 12, 2.6, 0.92, null);
-          add(bar, 8, "enemy_bass", "bass", root + 12, 3.0, 1.06, null);
-          for (const s of [0, 2, 10]) add(bar, s, "enemy_amen", "kick", 36, 1.4, 1.08, null);
-          add(bar, 4, "enemy_amen", "snare", 38, 1.5, 1.10, null);
-          for (const s of [0, 2, 4, 6]) add(bar, s, "enemy_amen", "ride", 51, 1.5, (s % 4 === 0 ? 0.70 : 0.52), null);
-          add(bar, 8, "enemy_amen", "snare_flam", 38, 0.65, 1.04, { rate: 0.96 });
-          add(bar, 9, "enemy_amen", "snare_chop", 38, 0.65, 1.06, { rate: 1.08 });
-          add(bar, 10, "enemy_amen", "snare_flam", 38, 0.65, 1.10, { rate: 1.22 });
-          add(bar, 11, "enemy_amen", "snare_chop", 38, 0.65, 1.14, { rate: 1.34 });
-          addStrings(bar, 0, ch, 7.2, 0.88);
-          addStrings(bar, 8, ch, 3.4, 0.88);
-          addHarpPattern(bar, ch, "drive", 0.98, 11); // stops cleanly before Beat-4 breath!
+          // Dramatic Beat-3 tutti Amen chop stab -> Beat-4 cathedral reverb breath into Bar 8!
+          addChoir(bar, 0, ch, 11.0, 1.06, secDTops[i]);
+          addOrgan(bar, 0, ch, 7.4, 1.02);
+          addOrgan(bar, 8, ch, 3.4, 1.04);
+          addBrass(bar, 0, ch, 4.5, 1.10);
+          addBrass(bar, 8, ch, 3.2, 1.10);
+          const root = N(CHORDS[ch].bass) + 12;
+          add(bar, 0, "enemy_bass", "bass", root, 3.0, 1.10, null);
+          add(bar, 3, "enemy_bass", "bass", root, 2.6, 0.94, null);
+          add(bar, 8, "enemy_bass", "bass", root, 3.0, 1.08, null);
+          for (const s of [0, 2, 10]) add(bar, s, "enemy_amen", "kick", 36, 1.4, 1.10, null);
+          add(bar, 4, "enemy_amen", "snare", 38, 1.5, 1.12, null);
+          for (const s of [0, 2, 4, 6]) add(bar, s, "enemy_amen", "ride", 51, 1.5, (s % 4 === 0 ? 0.78 : 0.48), null);
+          add(bar, 8, "enemy_amen", "snare_flam", 38, 0.65, 1.06, { rate: 0.96 });
+          add(bar, 9, "enemy_amen", "snare_chop", 38, 0.65, 1.08, { rate: 1.08 });
+          add(bar, 10, "enemy_amen", "snare_flam", 38, 0.65, 1.12, { rate: 1.22 });
+          add(bar, 11, "enemy_amen", "snare_chop", 38, 0.65, 1.16, { rate: 1.34 });
+          addStrings(bar, 0, ch, 7.2, 0.90);
+          addStrings(bar, 8, ch, 3.4, 0.90);
+          addHarpPattern(bar, ch, "groove", 1.00, 11); // stops cleanly before Beat-4 breath!
           for (const s of [0, 8]) {
-            add(bar, s, "nature_perc", "timpani", 42, 3.0, 0.94, null);
-            add(bar, s, "nature_perc", "taiko", 42, 2.2, 0.92, null);
+            add(bar, s, "nature_perc", "timpani", 42, 3.0, 0.96, null);
+            add(bar, s, "nature_perc", "taiko", 42, 2.2, 0.94, null);
           }
           addNotes(bar, "ally_lead", secDAlly[i], 1.02);
           continue;
         }
-        addChoir(bar, 0, ch, 15.0, 1.04, secDTops[i]);
-        addOrganToccata(bar, ch, 1.00);
-        addBrassFanfare(bar, ch, i % 4 === 0 ? "fanfare" : "stab", 1.04);
+        addChoir(bar, 0, ch, 15.0, 1.06, secDTops[i]);
+        addOrganToccata(bar, ch, 1.02);
+        addBrassFanfare(bar, ch, i % 4 === 0 ? "fanfare" : "stab", 1.06);
         if (i === 0 || i === 4) {
-          add(bar, 0, "enemy_bell", "bell", N(i === 0 ? "F#4" : "C#5"), 10.0, 1.00, null);
-          add(bar, 0, "enemy_amen", "crash", 49, 6.2, 1.00, null);
+          add(bar, 0, "enemy_bell", "bell", N(i === 0 ? "F#4" : "C#5"), 10.0, 1.02, null);
+          add(bar, 0, "enemy_amen", "crash", 49, 6.2, 1.02, null);
         }
-        addReeseBass(bar, ch, "drive", 1.08);
-        addAmenBar(bar, i % 4, { velMul: 1.08, chopEnd: (i === 3), flam: (i === 3) });
+        addGrooveBass(bar, ch, "bounce", 1.10, nextCh);
+        addAmenBar(bar, i % 4, { velMul: 1.10, chopEnd: (i === 3), flam: (i === 3) });
 
-        addStrings(bar, 0, ch, 7.2, 0.88);
-        addStrings(bar, 8, ch, 7.2, 0.86);
-        addHarpPattern(bar, ch, (i === 0 || i === 4) ? "gliss" : "drive", 1.02);
+        addStrings(bar, 0, ch, 7.2, 0.90);
+        addStrings(bar, 8, ch, 7.2, 0.88);
+        addHarpPattern(bar, ch, (i === 0 || i === 4) ? "gliss" : "groove", 1.02);
         for (const s of [0, 8]) {
-          add(bar, s, "nature_perc", "timpani", 42, 3.0, 0.94, null);
-          add(bar, s, "nature_perc", "taiko", 42, 2.2, 0.92, null);
+          add(bar, s, "nature_perc", "timpani", 42, 3.0, 0.96, null);
+          add(bar, s, "nature_perc", "taiko", 42, 2.2, 0.94, null);
         }
         addNotes(bar, "ally_lead", secDAlly[i], 1.02);
       }
@@ -900,7 +1024,7 @@
       const eoPres = ctx.createBiquadFilter(); eoPres.type = "peaking"; eoPres.frequency.value = 1600; eoPres.Q.value = 0.85; eoPres.gain.value = 1.6;
       const eoLP = ctx.createBiquadFilter(); eoLP.type = "lowpass"; eoLP.frequency.value = 11800; eoLP.Q.value = 0.6;
       const eoSat = ctx.createWaveShaper(); eoSat.curve = consoleSatCurve;
-      const enemyOrchGain = ctx.createGain(); enemyOrchGain.gain.value = 0.84;
+      const enemyOrchGain = ctx.createGain(); enemyOrchGain.gain.value = 0.80;
       enemyOrchIn.connect(eoHP); eoHP.connect(eoPres); eoPres.connect(eoLP); eoLP.connect(eoSat); eoSat.connect(enemyOrchGain); enemyOrchGain.connect(enemyBus);
 
       // Zero-latency Wide-Open Amen Breakbus
@@ -910,7 +1034,7 @@
       const amCrack = ctx.createBiquadFilter(); amCrack.type = "peaking"; amCrack.frequency.value = 3200; amCrack.Q.value = 1.0; amCrack.gain.value = 2.2;
       const amLP = ctx.createBiquadFilter(); amLP.type = "lowpass"; amLP.frequency.value = 11500; amLP.Q.value = 0.6;
       const amSat = ctx.createWaveShaper(); amSat.curve = amenSatCurve;
-      const amenGain = ctx.createGain(); amenGain.gain.value = 0.88;
+      const amenGain = ctx.createGain(); amenGain.gain.value = 0.90;
       amenIn.connect(amHP); amHP.connect(amBody); amBody.connect(amCrack); amCrack.connect(amLP); amLP.connect(amSat); amSat.connect(amenGain); amenGain.connect(enemyBus);
 
       // Filtered distant Amen Breakbus (for Section B tension buildup!)
@@ -919,6 +1043,15 @@
       const amsLP = ctx.createBiquadFilter(); amsLP.type = "lowpass"; amsLP.frequency.value = 1400; amsLP.Q.value = 1.6;
       const amenSoftGain = ctx.createGain(); amenSoftGain.gain.value = 0.56;
       amenSoftIn.connect(amsHP); amsHP.connect(amsLP); amsLP.connect(amenSoftGain); amenSoftGain.connect(enemyBus);
+
+      // Zero-latency Centered Deep Sub-Bass Bus (NO reverb send, NO per-bus compressor!)
+      const subBassIn = ctx.createGain(); subBassIn.gain.value = 1.0;
+      const sbHP = ctx.createBiquadFilter(); sbHP.type = "highpass"; sbHP.frequency.value = 30; sbHP.Q.value = 0.7;
+      const sbShelf = ctx.createBiquadFilter(); sbShelf.type = "lowshelf"; sbShelf.frequency.value = 95; sbShelf.gain.value = 3.0;
+      const sbLP = ctx.createBiquadFilter(); sbLP.type = "lowpass"; sbLP.frequency.value = 280; sbLP.Q.value = 0.8;
+      const sbSat = ctx.createWaveShaper(); sbSat.curve = makeTanhCurve(1.45, 512);
+      const subBassBus = ctx.createGain(); subBassBus.gain.value = 0.42;
+      subBassIn.connect(sbHP); sbHP.connect(sbShelf); sbShelf.connect(sbLP); sbLP.connect(sbSat); sbSat.connect(subBassBus); subBassBus.connect(enemyBus);
 
       // Zero-latency Console PCM Sampler bus for Ally Nature (NO per-bus compressor!)
       const natureSamplerIn = ctx.createGain(); natureSamplerIn.gain.value = 1.0;
@@ -1017,7 +1150,7 @@
 
       const natureRevSend = ctx.createGain(); natureRevSend.gain.value = 0.24;
       natureBus.connect(natureRevSend); natureRevSend.connect(convolver);
-      const harpRevSend = ctx.createGain(); harpRevSend.gain.value = (isOffline && opts.natureGain === 0) ? 0 : 0.26;
+      const harpRevSend = ctx.createGain(); harpRevSend.gain.value = (isOffline && opts.natureGain === 0) ? 0 : 0.24;
       harpBus.connect(harpRevSend); harpRevSend.connect(convolver);
 
       enemyBus.connect(masterDry);
@@ -1180,7 +1313,7 @@
         playSampledVoice("strings", panStrings, t, midi, dur, vel, 0.095, 0.024, 0.095, null);
       }
       function playNatureHarp(t, midi, dur, vel) {
-        playSampledVoice("harp", harpBus, t, midi, Math.min(dur, 0.74), vel, 0.30, 0.003, 0.14, null);
+        playSampledVoice("harp", harpBus, t, midi, Math.min(dur, 0.74), vel, 0.28, 0.003, 0.14, null);
       }
       function playNaturePerc(t, type, vel) {
         const b = type === "taiko" ? sampleBuffers.perc.taiko : sampleBuffers.perc.timpani;
@@ -1211,16 +1344,65 @@
       function playEnemyBell(t, midi, dur, vel) {
         playSampledVoice("bell", panBell, t, midi, Math.min(dur, 1.25), vel, 0.32, 0.003, 0.18, null);
       }
-      function playReeseBass(t, midi, dur, vel) {
-        const f = 440 * Math.pow(2, (midi - 69) / 12);
-        const end = t + dur + 0.05;
-        const o1 = ctx.createOscillator(); o1.type = "sawtooth"; o1.frequency.value = f; o1.detune.value = -9;
-        const o2 = ctx.createOscillator(); o2.type = "sawtooth"; o2.frequency.value = f; o2.detune.value = 9;
-        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 1.6;
-        lp.frequency.setValueAtTime(580, t);
-        lp.frequency.exponentialRampToValueAtTime(210, end);
+      function toSubMidi(m) {
+        let s = m;
+        while (s > 39) s -= 12; // E1 (41.2Hz) .. D#2 (77.8Hz)
+        while (s < 28) s += 12;
+        return s;
+      }
+      function playReeseBass(t, midi, dur, vel, opts) {
+        const subMidi = toSubMidi(midi);
+        const fSub = 440 * Math.pow(2, (subMidi - 69) / 12);
+        const fSubStart = (opts && opts.octUp) ? fSub * 2 : fSub;
+        let fSubEnd = fSubStart;
+        if (opts && opts.slideDown) {
+          fSubEnd = fSub;
+        } else if (opts && typeof opts.slideTo === "number") {
+          fSubEnd = 440 * Math.pow(2, (toSubMidi(opts.slideTo) - 69) / 12);
+        }
+        const end = t + dur + 0.045;
+
+        // Layer 1: Pure centered sine sub + warm triangle +12st (phone-speaker audible) -> subBassIn
+        const subOsc = ctx.createOscillator(); subOsc.type = "sine";
+        subOsc.frequency.setValueAtTime(fSubStart, t);
+        if (fSubEnd !== fSubStart) subOsc.frequency.exponentialRampToValueAtTime(fSubEnd, t + dur);
+        const triOsc = ctx.createOscillator(); triOsc.type = "triangle";
+        triOsc.frequency.setValueAtTime(fSubStart * 2, t);
+        if (fSubEnd !== fSubStart) triOsc.frequency.exponentialRampToValueAtTime(fSubEnd * 2, t + dur);
+        const subG = ctx.createGain();
+        const triG = ctx.createGain();
+        const subPeak = 0.34 * vel;
+        const triPeak = 0.14 * vel;
+        subG.gain.setValueAtTime(0.0001, t);
+        subG.gain.linearRampToValueAtTime(subPeak, t + 0.007);
+        subG.gain.setValueAtTime(subPeak * 0.92, Math.max(t + 0.012, t + dur));
+        subG.gain.linearRampToValueAtTime(0, end);
+        triG.gain.setValueAtTime(0.0001, t);
+        triG.gain.linearRampToValueAtTime(triPeak, t + 0.008);
+        triG.gain.setValueAtTime(triPeak * 0.88, Math.max(t + 0.012, t + dur));
+        triG.gain.linearRampToValueAtTime(0, end);
+        subOsc.connect(subG); subG.connect(subBassIn);
+        triOsc.connect(triG); triG.connect(subBassIn);
+        registerCleanup(end, subG);
+        registerCleanup(end, triG);
+        subOsc.start(t); triOsc.start(t); subOsc.stop(end); triOsc.stop(end);
+
+        // Layer 2: Detuned sawtooth Reese mid-growl (-8/+8 cents) at f*2 -> panReese
+        const fMidStart = fSubStart * 2;
+        const fMidEnd = fSubEnd * 2;
+        const o1 = ctx.createOscillator(); o1.type = "sawtooth"; o1.detune.value = -8;
+        const o2 = ctx.createOscillator(); o2.type = "sawtooth"; o2.detune.value = 8;
+        o1.frequency.setValueAtTime(fMidStart, t);
+        o2.frequency.setValueAtTime(fMidStart, t);
+        if (fMidEnd !== fMidStart) {
+          o1.frequency.exponentialRampToValueAtTime(fMidEnd, t + dur);
+          o2.frequency.exponentialRampToValueAtTime(fMidEnd, t + dur);
+        }
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 2.2;
+        lp.frequency.setValueAtTime(780, t);
+        lp.frequency.exponentialRampToValueAtTime(220, end);
         const g = ctx.createGain();
-        const peak = 0.22 * vel;
+        const peak = 0.16 * vel;
         g.gain.setValueAtTime(0.0001, t);
         g.gain.linearRampToValueAtTime(peak, t + 0.010);
         g.gain.setValueAtTime(peak * 0.88, Math.max(t + 0.014, t + dur));
@@ -1251,15 +1433,15 @@
           triggerBuf(sampleBuffers.perc.kick, t, 0.96, 0.66, 0.26, vel);
           if (!isSoft) {
             const so = ctx.createOscillator(); so.type = "sine";
-            so.frequency.setValueAtTime(115, t);
-            so.frequency.exponentialRampToValueAtTime(44, t + 0.085);
+            so.frequency.setValueAtTime(122, t);
+            so.frequency.exponentialRampToValueAtTime(42, t + 0.095);
             const sg = ctx.createGain();
             sg.gain.setValueAtTime(0.0001, t);
-            sg.gain.linearRampToValueAtTime(0.26 * vel, t + 0.002);
-            sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+            sg.gain.linearRampToValueAtTime(0.31 * vel, t + 0.002);
+            sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.135);
             so.connect(sg); sg.connect(panAmen);
-            registerCleanup(t + 0.14, sg);
-            so.start(t); so.stop(t + 0.13);
+            registerCleanup(t + 0.155, sg);
+            so.start(t); so.stop(t + 0.145);
           }
           return;
         }
@@ -1297,7 +1479,7 @@
           case "enemy_organ":    if (!skipEnemy) playEnemyOrgan(timeSec, ev.midi, durSec, ev.vel); break;
           case "enemy_brass":    if (!skipEnemy) playEnemyBrass(timeSec, ev.midi, durSec, ev.vel); break;
           case "enemy_bell":     if (!skipEnemy) playEnemyBell(timeSec, ev.midi, durSec, ev.vel); break;
-          case "enemy_bass":     if (!skipEnemy) playReeseBass(timeSec, ev.midi, durSec, ev.vel); break;
+          case "enemy_bass":     if (!skipEnemy) playReeseBass(timeSec, ev.midi, durSec, ev.vel, ev.opts); break;
           case "enemy_amen":     if (!skipEnemy) playAmenDrum(timeSec, ev.type, ev.vel, ev.midi, durSec, ev.opts); break;
           case "ally_lead":      if (!skipNature) playAllyLead(timeSec, ev.midi, durSec, ev.vel, ev.opts, stepSec, ev.dur, ev.localStep); break;
           case "nature_strings": if (!skipNature) playNatureStrings(timeSec, ev.midi, durSec, ev.vel); break;
@@ -1693,7 +1875,7 @@
       const nOn = anySolo ? stemState.natureSolo : !stemState.natureMute;
       engine.enemyBus.gain.setTargetAtTime(eOn ? stemState.enemyGain : 0, now, 0.015);
       engine.natureBus.gain.setTargetAtTime(nOn ? stemState.natureGain : 0, now, 0.015);
-      if (engine.harpRevSend) engine.harpRevSend.gain.setTargetAtTime(nOn ? 0.26 * stemState.natureGain : 0, now, 0.015);
+      if (engine.harpRevSend) engine.harpRevSend.gain.setTargetAtTime(nOn ? 0.24 * stemState.natureGain : 0, now, 0.015);
     }
 
     function updateStemButtons() {
@@ -1753,7 +1935,7 @@
           const ev = evs[i];
           engine.scheduleEvent(ev, nextNoteTime, stepSec);
           if (ev.track === "enemy_amen" || ev.track === "enemy_brass" || ev.track === "enemy_bell") {
-            enemyPulse = Math.max(enemyPulse, ev.type === "crash" || ev.type === "bell" ? 1.0 : ev.type === "snare_chop" ? 0.92 : 0.72);
+            enemyPulse = Math.max(enemyPulse, ev.type === "crash" || ev.type === "bell" ? 1.0 : (ev.type === "snare_chop" || ev.type === "snare_flam") ? 0.92 : 0.72);
           }
           if (ev.track === "ally_lead" || ev.type === "timpani" || ev.type === "taiko") {
             naturePulse = Math.max(naturePulse, ev.track === "ally_lead" ? 0.88 : 0.74);
