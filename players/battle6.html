@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
   <title>Battle 6: 紅蓮のフラメンコ舞踏 vs. 生命の祭典</title>
   <style>
@@ -123,9 +123,9 @@
         <div class="min-w-0">
           <div class="text-xs font-semibold tracking-tight truncate">BATTLE 6: 紅蓮のフラメンコ舞踏 vs. 生命の祭典</div>
           <div class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
-            <span id="sectionBadge" class="truncate">INTRO 開幕のラスゲアード</span>
+            <span id="sectionBadge" class="truncate">PROLOGUE ギター独奏</span>
             <span>·</span>
-            <span id="barReadout">Bar 01/48</span>
+            <span id="barReadout">Bar 01/64</span>
             <span>·</span>
             <span id="timeReadout">0:00</span>
           </div>
@@ -137,9 +137,9 @@
           LOOP ON
         </button>
         <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
-          <span class="font-mono tabular-nums text-[var(--foreground)]" id="bpmValue">168</span>
+          <span class="font-mono tabular-nums text-[var(--foreground)]" id="bpmValue">180</span>
           <span>BPM</span>
-          <input id="bpmSlider" type="range" min="136" max="196" step="1" value="168" class="w-16 sm:w-20 accent-[var(--primary)] cursor-pointer" />
+          <input id="bpmSlider" type="range" min="144" max="210" step="1" value="180" class="w-16 sm:w-20 accent-[var(--primary)] cursor-pointer" />
         </label>
       </div>
     </div>
@@ -153,27 +153,27 @@
     <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 text-xs" id="sectionBar">
       <button type="button" data-sec="0" class="sec-btn relative overflow-hidden rounded border border-[var(--card-border)] px-1 py-1 text-center transition cursor-pointer">
         <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--primary)] opacity-20 pointer-events-none" style="width:0%"></div>
-        <span class="relative font-medium whitespace-nowrap block truncate">INTRO</span>
+        <span class="relative font-medium whitespace-nowrap block truncate">PROLOGUE</span>
       </button>
       <button type="button" data-sec="1" class="sec-btn relative overflow-hidden rounded border border-[var(--card-border)] px-1 py-1 text-center transition cursor-pointer">
         <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--chart-1)] opacity-25 pointer-events-none" style="width:0%"></div>
-        <span class="relative font-medium whitespace-nowrap block truncate">A: 紅蓮の舞踏</span>
+        <span class="relative font-medium whitespace-nowrap block truncate">I: 陽気な舞曲</span>
       </button>
       <button type="button" data-sec="2" class="sec-btn relative overflow-hidden rounded border border-[var(--card-border)] px-1 py-1 text-center transition cursor-pointer">
-        <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--chart-1)] opacity-35 pointer-events-none" style="width:0%"></div>
-        <span class="relative font-medium whitespace-nowrap block truncate">A': 情熱のステップ</span>
+        <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--chart-2)] opacity-25 pointer-events-none" style="width:0%"></div>
+        <span class="relative font-medium whitespace-nowrap block truncate">II: 掛け合い</span>
       </button>
       <button type="button" data-sec="3" class="sec-btn relative overflow-hidden rounded border border-[var(--card-border)] px-1 py-1 text-center transition cursor-pointer">
-        <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--chart-2)] opacity-25 pointer-events-none" style="width:0%"></div>
-        <span class="relative font-medium whitespace-nowrap block truncate">B: 月夜のフラメンコ</span>
+        <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--primary)] opacity-30 pointer-events-none" style="width:0%"></div>
+        <span class="relative font-medium whitespace-nowrap block truncate">III: 太陽のフィエスタ</span>
       </button>
       <button type="button" data-sec="4" class="sec-btn relative overflow-hidden rounded border border-[var(--card-border)] px-1 py-1 text-center transition cursor-pointer">
-        <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--chart-1)] opacity-25 pointer-events-none" style="width:0%"></div>
-        <span class="relative font-medium whitespace-nowrap block truncate">C: 灼熱の応酬</span>
+        <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--chart-1)] opacity-35 pointer-events-none" style="width:0%"></div>
+        <span class="relative font-medium whitespace-nowrap block truncate">IV: サパテアード</span>
       </button>
       <button type="button" data-sec="5" class="sec-btn relative overflow-hidden rounded border border-[var(--card-border)] px-1 py-1 text-center transition cursor-pointer">
-        <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--primary)] opacity-30 pointer-events-none" style="width:0%"></div>
-        <span class="relative font-medium whitespace-nowrap block truncate">D: 紅蓮大祭典</span>
+        <div class="sec-fill absolute inset-y-0 left-0 bg-[var(--primary)] opacity-35 pointer-events-none" style="width:0%"></div>
+        <span class="relative font-medium whitespace-nowrap block truncate">V: 紅蓮のロンド</span>
       </button>
     </div>
 
@@ -230,13 +230,13 @@
     // =========================================================================
     // 1. CONSTANTS & CANONICAL SCORE ("紅蓮のフラメンコ舞踏 vs. 生命の祭典")
     // =========================================================================
-    const DEFAULT_BPM = 168;
-    const TOTAL_BARS = 48;
-    const STEPS_PER_BAR = 16;
+    const DEFAULT_BPM = 180;
+    const TOTAL_BARS = 64;
+    const STEPS_PER_BAR = 12; // Authentic 6/8 <-> 3/4 Flamenco Compas (1.000s per bar!)
     const TOTAL_STEPS = TOTAL_BARS * STEPS_PER_BAR; // 768
     const LOOP_START_BAR = 8;
-    const LOOP_START_STEP = LOOP_START_BAR * STEPS_PER_BAR; // 128
-    const SAMPLE_RATE = 44100; // exact barSamples = 63000, LOOPLENGTH = 2520000 (57.143s)
+    const LOOP_START_STEP = LOOP_START_BAR * STEPS_PER_BAR; // 96
+    const SAMPLE_RATE = 44100; // exact barSamples = 44100, LOOPLENGTH = 2469600 (56.000s)
 
     const ALLY_LEADS = {
       flute:     { label: "フルート" },
@@ -248,12 +248,12 @@
     };
 
     const SECTIONS = [
-      { id: 0, name: "INTRO 開幕のラスゲアード", short: "INTRO", startBar: 0, endBar: 7 },
-      { id: 1, name: "A: 紅蓮の舞踏", short: "A: 紅蓮の舞踏", startBar: 8, endBar: 15 },
-      { id: 2, name: "A': 情熱のステップ", short: "A': 情熱のステップ", startBar: 16, endBar: 23 },
-      { id: 3, name: "B: 月夜のフラメンコ", short: "B: 月夜のフラメンコ", startBar: 24, endBar: 31 },
-      { id: 4, name: "C: 灼熱の応酬", short: "C: 灼熱の応酬", startBar: 32, endBar: 39 },
-      { id: 5, name: "D: 紅蓮大祭典", short: "D: 紅蓮大祭典", startBar: 40, endBar: 47 }
+      { id: 0, name: "PROLOGUE ギター独奏", short: "PROLOGUE", startBar: 0, endBar: 7 },
+      { id: 1, name: "I: 陽気な舞曲", short: "I: 陽気な舞曲", startBar: 8, endBar: 19 },
+      { id: 2, name: "II: 掛け合いステップ", short: "II: 掛け合い", startBar: 20, endBar: 31 },
+      { id: 3, name: "III: 太陽のフィエスタ", short: "III: 太陽のフィエスタ", startBar: 32, endBar: 43 },
+      { id: 4, name: "IV: 嵐のサパテアード", short: "IV: サパテアード", startBar: 44, endBar: 51 },
+      { id: 5, name: "V: 紅蓮のロンド", short: "V: 紅蓮のロンド", startBar: 52, endBar: 63 }
     ];
 
     const NOTE_MAP = {
@@ -267,7 +267,7 @@
       return (parseInt(m[2], 10) + 1) * 12 + NOTE_MAP[m[1]];
     }
 
-    // Andalusian A minor / E Phrygian Dominant + bright C major festival lift
+    // Andalusian A minor / E Phrygian Dominant + radiant parallel A MAJOR Sun Fiesta!
     const CHORDS = {
       "Am":    { bass: "A1", gtr: ["A2","E3","A3","C4"],   acc: ["A3","C4","E4"],   str: ["A3","C4","E4"],   harp: ["A3","C4","E4","A4","C5","E5","A5","C6"] },
       "G":     { bass: "G1", gtr: ["G2","D3","G3","B3"],   acc: ["G3","B3","D4"],   str: ["G3","B3","D4"],   harp: ["G3","B3","D4","G4","B4","D5","G5","B5"] },
@@ -278,7 +278,13 @@
       "E":     { bass: "E1", gtr: ["E2","B2","E3","G#3"],  acc: ["E3","G#3","B3"],  str: ["E3","G#3","B3"],  harp: ["E3","G#3","B3","E4","G#4","B4","E5","G#5"] },
       "Dm":    { bass: "D2", gtr: ["D3","A3","D4","F4"],   acc: ["D3","F3","A3"],   str: ["D3","F3","A3"],   harp: ["D3","F3","A3","D4","F4","A4","D5","F5"] },
       "C":     { bass: "C2", gtr: ["C3","G3","C4","E4"],   acc: ["C3","E3","G3"],   str: ["C3","E3","G3"],   harp: ["C3","E3","G3","C4","E4","G4","C5","E5"] },
-      "Bdim7": { bass: "B1", gtr: ["B2","F3","Ab3","D4"],  acc: ["B3","D4","F4"],   str: ["B3","D4","F4"],   harp: ["B3","D4","F4","Ab4","B4","D5","F5","Ab5"] }
+      "Bdim7": { bass: "B1", gtr: ["B2","F3","Ab3","D4"],  acc: ["B3","D4","F4"],   str: ["B3","D4","F4"],   harp: ["B3","D4","F4","Ab4","B4","D5","F5","Ab5"] },
+      // Parallel A major Sun Fiesta chords
+      "A":     { bass: "A1", gtr: ["A2","E3","A3","C#4"],  acc: ["A3","C#4","E4"],  str: ["A3","C#4","E4"],  harp: ["A3","C#4","E4","A4","C#5","E5","A5","C#6"] },
+      "F#m":   { bass: "F#1",gtr: ["F#2","C#3","F#3","A3"],acc: ["F#3","A3","C#4"], str: ["F#3","A3","C#4"], harp: ["F#3","A3","C#4","F#4","A4","C#5","F#5","A5"] },
+      "C#m":   { bass: "C#2",gtr: ["C#3","G#3","C#4","E4"],acc: ["C#3","E3","G#3"], str: ["C#3","E3","G#3"], harp: ["C#3","E3","G#3","C#4","E4","G#4","C#5","E5"] },
+      "D":     { bass: "D2", gtr: ["D3","A3","D4","F#4"],  acc: ["D3","F#3","A3"],  str: ["D3","F#3","A3"],  harp: ["D3","F#3","A3","D4","F#4","A4","D5","F#5"] },
+      "Bm":    { bass: "B1", gtr: ["B2","F#3","B3","D4"],  acc: ["B3","D4","F#4"],  str: ["B3","D4","F#4"],  harp: ["B3","D4","F#4","B4","D5","F#5","B5","D6"] }
     };
 
     const CHORD_PCS = {
@@ -291,7 +297,12 @@
       "E":     [4, 8, 11],
       "Dm":    [2, 5, 9],
       "C":     [0, 4, 7],
-      "Bdim7": [11, 2, 5, 8]
+      "Bdim7": [11, 2, 5, 8],
+      "A":     [9, 1, 4],
+      "F#m":   [6, 9, 1],
+      "C#m":   [1, 4, 8],
+      "D":     [2, 6, 9],
+      "Bm":    [11, 2, 6]
     };
 
     function buildScoreEvents() {
@@ -320,7 +331,8 @@
         return res;
       }
 
-      function addAllyChordPhrase(bar, chordName, list, velMul = 1.0, mode = "triad") {
+      // Lyrical, breathing chord voicing helper
+      function addAllyChordPhrase(bar, chordName, list, velMul = 1.0, mode = "lyrical") {
         for (const item of list) {
           const s = item[0], note = item[1], dur = item[2];
           let vel = 1.0, extraOpts = null;
@@ -336,17 +348,16 @@
           add(bar, s, "ally_lead", "ally_lead", midi, dur, vel * velMul, mainOpts);
 
           let harmCount = 0;
-          let v1 = 0.74, v2 = 0.66;
-          if (mode === "gentle") {
-            if (dur >= 4) { harmCount = 1; v1 = 0.58; }
-          } else if (mode === "duet") {
-            if (dur >= 3 || (dur >= 2 && s % 4 === 0)) harmCount = 1;
-          } else if (mode === "triad") {
-            if (dur >= 4) harmCount = 2;
-            else if (dur >= 2) harmCount = 1;
-          } else if (mode === "power") {
-            if (dur >= 3 || (dur >= 2 && s % 4 === 0)) harmCount = 2;
-            else if (dur >= 2) harmCount = 1;
+          let v1 = 0.68, v2 = 0.62;
+          if (mode === "lyrical") {
+            // Singing, airy phrasing: solo pickup notes, warm duet on medium holds, lush triad on peaks!
+            if (dur >= 6) { harmCount = 2; v1 = 0.72; v2 = 0.64; }
+            else if (dur >= 4) { harmCount = 1; v1 = 0.68; }
+          } else if (mode === "fiesta") {
+            if (dur >= 4) { harmCount = 2; v1 = 0.74; v2 = 0.66; }
+            else if (dur === 3 || (dur === 2 && (s === 0 || s === 4 || s === 6 || s === 8))) { harmCount = 1; v1 = 0.70; }
+          } else if (mode === "sparse") {
+            if (dur >= 4) { harmCount = 1; v1 = 0.66; }
           }
 
           if (harmCount > 0) {
@@ -370,131 +381,142 @@
         }
       }
 
-      // Guitar Picado fast Spanish single-note flourish
       function addGuitarPicado(bar, list, velMul) {
         for (const [s, note, d, v] of list) {
           add(bar, s, "enemy_guitar", "guitar", N(note), d, v * velMul, null);
         }
       }
 
+      // 6/8 <-> 3/4 Hemiola Guitar Compas (12 steps/bar)
       function addGuitarComp(bar, chordName, style, velMul, maxStep) {
-        const limit = maxStep !== undefined ? maxStep : 16;
-        if (style === "rumba") {
-          // Iconic Rumba Flamenca 3+3+2 dance strum bounce
-          const hits = [
-            [0, "down", 1.04, 2.4], [3, "up", 0.88, 2.0], [6, "down", 0.98, 1.8],
-            [8, "down", 1.00, 1.9], [10, "up", 0.86, 1.6], [12, "down", 1.02, 1.8], [14, "up", 0.90, 1.7]
-          ];
+        const limit = maxStep !== undefined ? maxStep : 12;
+        const isHemiola = (bar % 2 === 1);
+        if (style === "compas") {
+          const hits = isHemiola
+            // 3/4 Flamenco waltz hemiola: 0, 4, 8 (+ upbeat 10)
+            ? [[0, "down", 1.04, 3.2], [4, "down", 1.00, 3.2], [8, "down", 0.96, 2.4], [10, "up", 0.88, 1.8]]
+            // 6/8 skipping compas: 0, 4up, 6, 10up
+            : [[0, "down", 1.04, 3.0], [4, "up", 0.86, 1.9], [6, "down", 1.02, 3.0], [10, "up", 0.88, 1.9]];
           for (const [s, dir, v, d] of hits) {
-            if (s < limit) addRasgueado(bar, s, chordName, dir, v * velMul, Math.min(d, limit - s + 0.6));
+            if (s < limit) addRasgueado(bar, s, chordName, dir, v * velMul, Math.min(d, limit - s + 0.4));
           }
-        } else if (style === "intro_solo") {
-          const hits = [
-            [0, "down", 1.08, 4.0], [6, "up", 0.92, 1.8], [8, "down", 1.04, 3.0],
-            [12, "down", 1.00, 1.8], [14, "up", 0.96, 1.8]
-          ];
-          for (const [s, dir, v, d] of hits) {
-            if (s < limit) addRasgueado(bar, s, chordName, dir, v * velMul, d);
-          }
-        } else if (style === "arpeggio") {
+        } else if (style === "solo_intro") {
           const gtr = CHORDS[chordName].gtr;
-          const seq = [0, 1, 2, 3, 2, 1, 3, 2, 0, 2, 3, 1, 2, 3, 2, 1];
-          for (let s = 0; s < limit; s++) {
-            const octave = (s === 6 || s === 10 || s === 14) ? 12 : 0;
-            const v = (s % 4 === 0 ? 0.84 : s % 2 === 0 ? 0.66 : 0.56) * velMul;
-            add(bar, s, "enemy_guitar", "guitar", N(gtr[seq[s]]) + octave, 2.2, v, null);
+          if (!isHemiola) {
+            // Expressive 6/8 fingerpicked arpeggio
+            const seq = [0, 1, 2, 3, 2, 1, 0, 2, 3, 2, 1, 2];
+            for (let s = 0; s < limit; s++) {
+              const oct = (s === 3 || s === 8) ? 12 : 0;
+              const v = (s === 0 || s === 6 ? 0.94 : s % 3 === 0 ? 0.78 : 0.64) * velMul;
+              add(bar, s, "enemy_guitar", "guitar", N(gtr[seq[s]]) + oct, 2.2, v, null);
+            }
+          } else {
+            // Dramatic 3/4 sweeping rasgueado slams
+            for (const [s, dir, v, d] of [[0,"down",1.08,3.6],[4,"up",0.92,2.4],[8,"down",1.04,3.2]]) {
+              if (s < limit) addRasgueado(bar, s, chordName, dir, v * velMul, d);
+            }
+          }
+        } else if (style === "zapateado") {
+          // Tight percussive rasgueado stabs
+          const hits = isHemiola
+            ? [[0,"down",1.02,1.9],[4,"down",0.98,1.9],[8,"up",0.94,1.9]]
+            : [[0,"down",1.04,2.0],[6,"down",1.00,1.9],[8,"up",0.90,1.6],[10,"up",0.94,1.6]];
+          for (const [s, dir, v, d] of hits) {
+            if (s < limit) addRasgueado(bar, s, chordName, dir, v * velMul, Math.min(d, limit - s + 0.3));
           }
         }
       }
 
+      // 6/8 <-> 3/4 Flamenco Cajon + Palmas + Castanet Compas
       function addFlamencoGroove(bar, style, velMul, opts) {
         const cfg = opts || {};
-        const limit = cfg.maxStep !== undefined ? cfg.maxStep : 16;
+        const limit = cfg.maxStep !== undefined ? cfg.maxStep : 12;
         const doRoll = !!cfg.roll;
+        const isHemiola = (bar % 2 === 1);
+        const isZap = (style === "zapateado");
+        const isFest = (style === "fiesta");
 
-        if (style === "soft_palmas") {
-          // Intimate B_calm: ONLY light Palmas & soft Castanet accents!
-          for (const [s, v] of [[4, 0.44], [10, 0.40], [12, 0.46]]) {
-            if (s < limit) add(bar, s, "enemy_perc", "clap", 39, 0.8, v * velMul, null);
+        if (isZap) {
+          // Raw fiery Zapateado footwork: NO kick, NO tamb, NO crash!
+          const lo = isHemiola ? [[0,1.02],[4,0.96],[8,0.98]] : [[0,1.04],[3,0.78],[6,0.98],[10,0.90]];
+          const hi = isHemiola ? [[2,0.96],[6,1.00],[10,0.94],[11,0.76]] : [[2,0.82],[4,1.00],[8,0.86],[9,0.98]];
+          for (const [s, v] of lo) if (s < limit) add(bar, s, "enemy_perc", "cajon_lo", 64, 1.1, v * velMul, null);
+          for (const [s, v] of hi) if (s < limit) add(bar, s, "enemy_perc", "cajon_hi", 62, 0.85, v * velMul, null);
+          for (const [s, v] of [[0,0.90],[2,0.76],[4,0.94],[6,0.86],[8,0.92],[10,0.96]]) {
+            if (s < limit) add(bar, s, "enemy_perc", "clap", 39, 0.7, v * velMul, null);
           }
-          for (const [s, v] of [[6, 0.42], [14, 0.44]]) {
-            if (s < limit) add(bar, s, "enemy_perc", "castanet", 85, 0.6, v * velMul, null);
+          for (const [s, v] of [[1,0.70],[3,0.76],[5,0.72],[7,0.78]]) {
+            if (s < limit) add(bar, s, "enemy_perc", "castanet", 85, 0.5, v * velMul, null);
           }
+          if (doRoll && 8 < limit) add(bar, 8, "enemy_perc", "castanet_roll", 85, 1.6, 1.04 * velMul, null);
+          else if (9 < limit) add(bar, 9, "enemy_perc", "castanet", 85, 0.6, 0.90 * velMul, null);
           return;
         }
 
-        const isFest = (style === "festival");
-        // Cajón Bass Thump (3+3+2 dance pocket) + Kick reinforcement
-        for (const [s, v] of [[0, 1.04], [3, 0.88], [6, 0.94], [8, 1.00], [11, 0.84], [14, 0.92]]) {
-          if (s < limit) add(bar, s, "enemy_perc", "cajon_lo", 64, 1.2, v * velMul, null);
-        }
-        const kickSteps = isFest ? [[0, 0.98], [6, 0.78], [8, 0.96], [14, 0.80]] : [[0, 0.92], [8, 0.90]];
-        for (const [s, v] of kickSteps) {
-          if (s < limit) add(bar, s, "enemy_perc", "kick", 36, 1.1, v * velMul, null);
-        }
-
-        // Cajón Woody Slap backbeats & joyful syncopation
-        for (const [s, v] of [[4, 1.02], [10, 0.72], [12, 1.04], [15, 0.68]]) {
-          if (s < limit) add(bar, s, "enemy_perc", "cajon_hi", 62, 0.9, v * velMul, null);
-        }
-
-        // Palmas (Handclaps) — unmistakable Flamenco joy!
-        for (const [s, v] of [[0, 0.66], [3, 0.88], [6, 0.92], [8, 0.68], [10, 0.86], [12, 0.94], [14, 0.88]]) {
-          if (s < limit) add(bar, s, "enemy_perc", "clap", 39, 0.7, v * velMul, null);
-        }
-
-        // Castanets + optional Carretilla roll flourish
-        for (const [s, v] of [[2, 0.76], [4, 0.86], [6, 0.80], [10, 0.78]]) {
-          if (s < limit) add(bar, s, "enemy_perc", "castanet", 85, 0.55, v * velMul, null);
-        }
-        if (doRoll && 12 < limit) {
-          add(bar, 12, "enemy_perc", "castanet_roll", 85, 1.5, 0.98 * velMul, null);
-          if (14 < limit) add(bar, 14, "enemy_perc", "castanet", 85, 0.6, 0.92 * velMul, null);
-        } else {
-          for (const [s, v] of [[12, 0.90], [14, 0.84]]) {
+        // Dance & Fiesta alternating 6/8 and 3/4 hemiola!
+        if (!isHemiola) {
+          // 6/8 skipping swing
+          for (const [s, v] of [[0,1.04],[6,1.00],[10,0.86]]) if (s < limit) add(bar, s, "enemy_perc", "cajon_lo", 64, 1.2, v * velMul, null);
+          for (const [s, v] of [[0,0.94],[6,0.90]]) if (s < limit) add(bar, s, "enemy_perc", "kick", 36, 1.1, v * velMul, null);
+          for (const [s, v] of [[4,0.98],[9,0.92]]) if (s < limit) add(bar, s, "enemy_perc", "cajon_hi", 62, 0.9, v * velMul, null);
+          for (const [s, v] of [[0,0.72],[2,0.88],[4,0.84],[6,0.78],[8,0.92],[10,0.86]]) {
+            if (s < limit) add(bar, s, "enemy_perc", "clap", 39, 0.7, v * velMul, null);
+          }
+          for (const [s, v] of [[2,0.78],[4,0.86],[6,0.74],[8,0.88],[10,0.82]]) {
             if (s < limit) add(bar, s, "enemy_perc", "castanet", 85, 0.55, v * velMul, null);
           }
+        } else {
+          // 3/4 Flamenco hemiola: crisp 1-2-3 stomp!
+          for (const [s, v] of [[0,1.04],[4,0.98],[8,1.00]]) if (s < limit) add(bar, s, "enemy_perc", "cajon_lo", 64, 1.2, v * velMul, null);
+          const kicks = isFest ? [[0,0.96],[4,0.78],[8,0.94]] : [[0,0.92],[8,0.90]];
+          for (const [s, v] of kicks) if (s < limit) add(bar, s, "enemy_perc", "kick", 36, 1.1, v * velMul, null);
+          for (const [s, v] of [[2,0.86],[6,1.00],[10,0.94]]) if (s < limit) add(bar, s, "enemy_perc", "cajon_hi", 62, 0.9, v * velMul, null);
+          for (const [s, v] of [[0,0.78],[2,0.84],[4,0.92],[6,0.86],[8,0.94],[10,0.88]]) {
+            if (s < limit) add(bar, s, "enemy_perc", "clap", 39, 0.7, v * velMul, null);
+          }
+          for (const [s, v] of [[0,0.74],[2,0.80],[4,0.88],[6,0.78]]) {
+            if (s < limit) add(bar, s, "enemy_perc", "castanet", 85, 0.55, v * velMul, null);
+          }
+          if (doRoll && 8 < limit) {
+            add(bar, 8, "enemy_perc", "castanet_roll", 85, 1.8, 1.00 * velMul, null);
+          } else {
+            for (const [s, v] of [[8,0.90],[10,0.84]]) if (s < limit) add(bar, s, "enemy_perc", "castanet", 85, 0.55, v * velMul, null);
+          }
         }
 
-        // Festive Conga & Tambourine sparkle on A', C, D
         if (isFest) {
-          for (const [s, v] of [[2, 0.72], [6, 0.78], [10, 0.76], [14, 0.82]]) {
-            if (s < limit) add(bar, s, "enemy_perc", "tamb", 54, 0.7, v * velMul, null);
-          }
-          for (const [s, v] of [[7, 0.74], [11, 0.80], [13, 0.76]]) {
-            if (s < limit) add(bar, s, "enemy_perc", "conga_open", 63, 1.0, v * velMul, null);
-          }
+          for (const [s, v] of [[2,0.76],[6,0.82],[10,0.80]]) if (s < limit) add(bar, s, "enemy_perc", "tamb", 54, 0.7, v * velMul, null);
+          for (const [s, v] of [[5,0.74],[9,0.80],[11,0.74]]) if (s < limit) add(bar, s, "enemy_perc", "conga_open", 63, 0.95, v * velMul, null);
         }
       }
 
       function addFlamencoBass(bar, chordName, style, velMul, maxStep) {
-        const limit = maxStep !== undefined ? maxStep : 16;
+        const limit = maxStep !== undefined ? maxStep : 12;
         const root = N(CHORDS[chordName].bass);
         const fifth = root + 7;
         const oct = root + 12;
-        if (style === "rumba" || style === "festival") {
-          const pats = [[0, root, 2.5, 1.04], [3, fifth, 2.2, 0.88], [6, oct, 1.6, 0.84], [8, root, 2.4, 1.00], [11, fifth, 2.2, 0.88], [14, root, 1.8, 0.92]];
-          for (const [s, m, d, v] of pats) {
-            if (s < limit) add(bar, s, "enemy_bass", "bass", m, Math.min(d, limit - s + 0.3), v * velMul, null);
-          }
-        } else if (style === "stop") {
-          add(bar, 0, "enemy_bass", "bass", root, 3.2, 1.08 * velMul, null);
-          if (8 < limit) add(bar, 8, "enemy_bass", "bass", root, 2.2, 1.00 * velMul, null);
-          if (11 < limit) add(bar, 11, "enemy_bass", "bass", fifth, 2.0, 0.90 * velMul, null);
-          if (14 < limit) add(bar, 14, "enemy_bass", "bass", oct, 1.8, 0.94 * velMul, null);
-        } else if (style === "sustain") {
-          add(bar, 0, "enemy_bass", "bass", root, 14.0, 0.86 * velMul, null);
+        const isHemiola = (bar % 2 === 1);
+        if (style === "sustain") {
+          add(bar, 0, "enemy_bass", "bass", root, Math.min(10.0, limit), 0.88 * velMul, null);
+          return;
+        }
+        const pats = isHemiola
+          ? [[0, root, 3.2, 1.04], [4, fifth, 3.0, 0.92], [8, oct, 2.2, 0.90], [10, root, 1.6, 0.86]]
+          : [[0, root, 3.6, 1.04], [4, oct, 1.6, 0.84], [6, fifth, 3.2, 0.98], [10, root, 1.6, 0.90]];
+        for (const [s, m, d, v] of pats) {
+          if (s < limit) add(bar, s, "enemy_bass", "bass", m, Math.min(d, limit - s + 0.3), v * velMul, null);
         }
       }
 
       function addAccordionComp(bar, chordName, style, velMul, maxStep) {
-        const limit = maxStep !== undefined ? maxStep : 16;
+        const limit = maxStep !== undefined ? maxStep : 12;
         const acc = CHORDS[chordName].acc;
-        const hits = style === "offbeat"
-          ? [[2, 1.4, 0.86], [6, 1.4, 0.90], [10, 1.4, 0.88], [14, 1.6, 0.94]]
-          : style === "hold"
-          ? [[0, 7.0, 0.78], [8, 6.8, 0.82]]
-          : [[0, 2.0, 0.94], [6, 1.5, 0.86], [8, 1.8, 0.90], [14, 1.6, 0.92]];
+        const isHemiola = (bar % 2 === 1);
+        const hits = style === "hold"
+          ? [[0, Math.min(10.8, limit), 0.78]]
+          : isHemiola
+          ? [[2, 1.5, 0.84], [6, 1.5, 0.88], [10, 1.5, 0.92]]
+          : [[0, 2.0, 0.92], [4, 1.4, 0.82], [6, 2.0, 0.90], [10, 1.5, 0.86]];
         for (const [s, d, v] of hits) {
           if (s >= limit) continue;
           for (const note of acc) {
@@ -518,370 +540,319 @@
 
       function addHarpPattern(bar, chordName, style, velMul, maxStep) {
         const arp = CHORDS[chordName].harp;
-        const limit = maxStep !== undefined ? maxStep : 16;
-        if (style === "calm") {
-          const idx = [0, 1, 2, 3, 4, 5, 4, 3, 2, 3, 4, 5, 6, 5, 4, 2];
-          for (let s = 0; s < limit; s++) {
-            const v = (s % 4 === 0 ? 0.84 : s % 2 === 0 ? 0.68 : 0.56) * velMul;
-            add(bar, s, "nature_harp", "harp", N(arp[idx[s % idx.length]]) + 12, 2.2, v, null);
-          }
-        } else if (style === "gliss") {
+        const limit = maxStep !== undefined ? maxStep : 12;
+        if (style === "gliss") {
           for (let s = 0; s < Math.min(6, limit); s++) {
             const n = N(arp[Math.min(arp.length - 1, s)]) + (s >= 2 ? 12 : 0);
-            add(bar, s, "nature_harp", "harp", n, 2.6, (0.76 + s * 0.05) * velMul, null);
+            add(bar, s, "nature_harp", "harp", n, 2.4, (0.76 + s * 0.04) * velMul, null);
           }
-          const idx = [7, 6, 5, 4, 3, 4, 5, 6];
-          for (let s = 6; s < limit; s++) {
-            const v = (s % 4 === 0 ? 0.84 : 0.64) * velMul;
-            add(bar, s, "nature_harp", "harp", N(arp[idx[(s - 6) % idx.length]]) + 12, 1.8, v, null);
+          for (let s = 6; s < limit; s += 2) {
+            add(bar, s, "nature_harp", "harp", N(arp[7 - ((s - 6) % 4)]) + 12, 1.8, 0.72 * velMul, null);
           }
         } else {
-          const danceSteps = [0, 3, 4, 6, 8, 10, 12, 14, 15];
-          const idx = [0, 2, 4, 5, 3, 6, 4, 2, 5];
-          for (let k = 0; k < danceSteps.length; k++) {
-            const s = danceSteps[k];
+          // Gentle 6/8 or 3/4 sparkling harp pulse (leaves room for lyrical Ally melody!)
+          const steps = (bar % 2 === 1) ? [0, 2, 4, 6, 8, 10] : [0, 2, 4, 6, 8, 10];
+          const idx = (bar % 2 === 1) ? [0, 2, 4, 2, 5, 3] : [0, 3, 5, 4, 6, 2];
+          for (let k = 0; k < steps.length; k++) {
+            const s = steps[k];
             if (s >= limit) break;
-            const v = (s === 0 || s === 6 || s === 12 ? 0.88 : 0.68) * velMul;
-            add(bar, s, "nature_harp", "harp", N(arp[idx[k % idx.length]]) + 12, 1.6, v, null);
+            const v = (s === 0 || s === 6 ? 0.86 : 0.66) * velMul;
+            add(bar, s, "nature_harp", "harp", N(arp[idx[k]]) + 12, 1.8, v, null);
           }
         }
       }
 
       // =====================================================================
-      // INTRO (Bars 0-7): Solo Rasgueado -> Cajón & Bass Dance -> Ally Greeting -> ¡Olé! Drop
+      // ACT 0 — PROLOGUE (Bars 0-7): Pure Solo Flamenco Guitar, Palmas & Castanets
+      // (ZERO Ally, ZERO Bass, ZERO Trumpet, ZERO Accordion!)
       // =====================================================================
-      addGuitarComp(0, "Am", "intro_solo", 1.00);
-      add(0, 0, "enemy_perc", "clap", 39, 0.8, 0.82, null);
-      add(0, 6, "enemy_perc", "clap", 39, 0.8, 0.88, null);
-      add(0, 12, "enemy_perc", "castanet_roll", 85, 1.5, 0.94, null);
-      add(0, 14, "enemy_perc", "clap", 39, 0.8, 0.92, null);
-
-      addGuitarComp(1, "E7", "intro_solo", 1.04);
-      addGuitarPicado(1, [[8,"E4",1,0.92],[9,"F4",1,0.94],[10,"G#4",1,0.98],[11,"B4",1,1.02],[12,"D5",1,1.04],[13,"E5",1,1.06],[14,"F5",1,1.04],[15,"E5",1,1.02]], 0.98);
-      add(1, 0, "enemy_perc", "clap", 39, 0.8, 0.86, null);
-      add(1, 3, "enemy_perc", "castanet", 85, 0.6, 0.84, null);
-      add(1, 6, "enemy_perc", "clap", 39, 0.8, 0.92, null);
-      add(1, 12, "enemy_perc", "castanet_roll", 85, 1.5, 0.98, null);
-
-      // Bars 2-3: Cajón + Upright Bass + Accordion join the dance!
-      for (const [b, ch, roll] of [[2, "Am", false], [3, "G", true]]) {
-        addGuitarComp(b, ch, "rumba", 0.96);
-        addFlamencoGroove(b, "rumba", 0.90, { roll });
-        addFlamencoBass(b, ch, "rumba", 0.94);
-        addAccordionComp(b, ch, "rumba", 0.78);
-      }
-      add(2, 0, "enemy_perc", "crash", 49, 4.5, 0.66, null);
-
-      // Bars 4-5: Ally leaps into the plaza with joyful Harp & duet greeting!
-      for (const [b, ch, roll] of [[4, "F", false], [5, "E7", true]]) {
-        addGuitarComp(b, ch, "rumba", 0.96);
-        addFlamencoGroove(b, "rumba", 0.94, { roll });
-        addFlamencoBass(b, ch, "rumba", 0.96);
-        addAccordionComp(b, ch, "offbeat", 0.82);
-        addHarpPattern(b, ch, "dance", 0.92);
-        addStrings(b, 0, ch, 14.0, 0.56);
-      }
-      addAllyChordPhrase(4, "F", [
-        [0,"A5",4,0.96,{scoop:true}], [4,"C6",2,0.98], [6,"A5",2,0.94], [8,"F5",3,0.96], [11,"A5",1,0.92], [12,"C6",4,1.02]
-      ], 0.96, "duet");
-      addAllyChordPhrase(5, "E7", [
-        [0,"B5",3,1.00,{scoop:true}], [3,"C6",1,0.94], [4,"B5",2,0.96], [6,"G#5",2,0.98], [8,"E5",2,0.94], [10,"G#5",2,0.98], [12,"B5",4,1.04]
-      ], 0.98, "duet");
-
-      // Bars 6-7: Matador Trumpet call + blazing Picado + ¡Olé! castanet build into Section A!
-      addGuitarComp(6, "Dm", "rumba", 1.00);
-      addFlamencoGroove(6, "festival", 0.98, { roll: false });
-      addFlamencoBass(6, "Dm", "rumba", 1.00);
-      addAccordionComp(6, "Dm", "rumba", 0.86);
-      addMatadorTrumpet(6, [[0,"A4",3,0.96,{scoop:true}],[3,"B4",1,0.90],[4,"D5",2,1.00],[6,"F5",2,1.02],[8,"E5",4,0.98],[12,"D5",2,0.96],[14,"F5",2,1.00]], 0.92);
-      addHarpPattern(6, "Dm", "gliss", 0.94);
-      addStrings(6, 0, "Dm", 14.0, 0.68);
-      addAllyChordPhrase(6, "Dm", [
-        [0,"F5",3,0.98], [4,"A5",2,1.02], [6,"D6",2,1.06,{scoop:true}], [8,"C6",4,1.02], [12,"A5",2,0.98], [14,"D6",2,1.04]
-      ], 0.98, "triad");
-
-      addRasgueado(7, 0, "E7", "down", 1.08, 3.0);
-      addRasgueado(7, 4, "E7", "up", 1.02, 2.5);
-      addRasgueado(7, 8, "E7", "down", 1.06, 2.2);
-      addGuitarPicado(7, [[10,"G#4",1,0.98],[11,"B4",1,1.00],[12,"D5",1,1.04],[13,"E5",1,1.06],[14,"G#5",1,1.10],[15,"B5",1,1.12]], 1.02);
-      addMatadorTrumpet(7, [[0,"E5",3,1.04,{scoop:true}],[3,"F5",1,0.96],[4,"E5",2,1.02],[6,"D5",2,0.98],[8,"E5",2,1.06],[12,"G#5",3,1.10]], 0.98);
-      add(7, 0, "enemy_perc", "crash", 49, 5.2, 0.84, null);
-      addFlamencoGroove(7, "festival", 1.02, { roll: true });
-      addFlamencoBass(7, "E7", "stop", 1.02);
-      addAccordionComp(7, "E7", "rumba", 0.94);
-      add(7, 12, "nature_perc", "taiko", 45, 1.4, 0.86, null);
-      add(7, 14, "nature_perc", "taiko", 45, 1.4, 0.92, null);
-      addHarpPattern(7, "E7", "dance", 0.96);
-      addStrings(7, 0, "E7", 14.0, 0.74);
-      addAllyChordPhrase(7, "E7", [
-        [0,"E6",3,1.06,{scoop:true}], [3,"F6",1,0.98], [4,"E6",2,1.04], [6,"B5",2,0.98], [8,"G#5",2,1.02], [11,"B5",1,1.00], [12,"E6",3,1.10]
-      ], 1.00, "triad");
-
-      // =====================================================================
-      // SECTION A (Bars 8-15): 紅蓮の舞踏 — Classic Andalusian Cadence!
-      // (Bar 8 step 0 keeps bold A5 triad dur=6 for Piano decay check!)
-      // =====================================================================
-      const secAChords = ["Am", "G", "F", "E7", "Am", "G", "F", "E7"];
-      const secAAlly = [
-        [[0,"A5",6,1.08,{scoop:true}],[6,"B5",1,0.96],[7,"C6",1,1.00],[8,"E6",3,1.08],[11,"D6",1,0.96],[12,"C6",2,1.02],[14,"B5",2,0.98]],
-        [[0,"B5",3,1.04],[3,"C6",1,0.96],[4,"D6",3,1.08,{scoop:true}],[8,"B5",2,0.98],[10,"G5",2,0.96],[12,"D6",2,1.06],[14,"C6",2,1.00]],
-        [[0,"C6",4,1.06,{scoop:true}],[4,"A5",2,0.98],[6,"C6",2,1.04],[8,"F6",3,1.10,{scoop:true}],[11,"E6",1,0.98],[12,"C6",2,1.02],[14,"A5",2,0.96]],
-        [[0,"B5",3,1.04],[3,"C6",1,0.98],[4,"B5",2,1.02],[6,"G#5",2,1.00],[8,"E5",2,0.94],[10,"G#5",2,1.00],[12,"B5",2,1.04],[14,"E6",2,1.08]],
-        [[0,"E6",4,1.10,{scoop:true}],[4,"C6",2,1.00],[6,"E6",2,1.06],[8,"A6",3,1.12,{scoop:true}],[11,"G6",1,1.00],[12,"E6",2,1.04],[14,"C6",2,0.98]],
-        [[0,"D6",3,1.06],[3,"E6",1,1.00],[4,"D6",2,1.04],[6,"B5",2,0.98],[8,"G5",2,0.96],[10,"B5",2,1.02],[12,"D6",4,1.08]],
-        [[0,"C6",4,1.08,{scoop:true}],[4,"A5",2,1.00],[6,"F5",2,0.96],[8,"A5",2,1.02],[10,"C6",1,1.02],[11,"D6",1,1.04],[12,"E6",2,1.08],[14,"F6",2,1.10]],
-        [[0,"E6",3,1.08,{scoop:true}],[3,"F6",1,1.02],[4,"E6",2,1.06],[6,"D6",2,1.00],[8,"B5",2,1.00],[10,"G#5",2,1.02],[12,"B5",3,1.08]]
-      ];
-      const secATrumpet = [
-        [[0,"A4",2,0.92],[6,"E5",2,0.94],[12,"C5",2,0.90]],
-        [[0,"G4",2,0.90],[6,"D5",2,0.94],[12,"B4",2,0.90]],
-        [[0,"F4",2,0.92],[6,"C5",2,0.96],[12,"A4",2,0.90]],
-        [[0,"E5",2,1.00,{scoop:true}],[3,"F5",1,0.90],[4,"E5",2,0.96],[8,"B4",2,0.92],[12,"G#4",3,0.98]],
-        [[0,"A4",2,0.94],[4,"C5",2,0.96],[8,"E5",3,1.02],[14,"C5",2,0.94]],
-        [[0,"B4",2,0.94],[6,"D5",2,0.98],[12,"G5",2,0.98]],
-        [[0,"A4",2,0.94],[6,"C5",2,0.98],[12,"F5",2,1.00]],
-        [[0,"G#5",2,1.04,{scoop:true}],[4,"E5",2,1.00],[8,"B4",2,0.96],[12,"E5",3,1.04]]
-      ];
-
+      const proChords = ["Am", "F", "E7", "Am", "Dm", "Am", "F", "E7"];
       for (let i = 0; i < 8; i++) {
-        const bar = 8 + i;
-        const ch = secAChords[i];
-        addGuitarComp(bar, ch, "rumba", 0.98);
-        if (i === 3 || i === 7) {
-          addGuitarPicado(bar, [[12,"G#4",1,0.98],[13,"B4",1,1.00],[14,"D5",1,1.04],[15,"E5",1,1.06]], 0.98);
-        }
-        addFlamencoGroove(bar, "rumba", i === 7 ? 1.04 : 0.98, { roll: (i === 3 || i === 7) });
-        addFlamencoBass(bar, ch, "rumba", 0.98);
-        addAccordionComp(bar, ch, i % 2 === 0 ? "rumba" : "offbeat", 0.86);
-        addMatadorTrumpet(bar, secATrumpet[i], 0.88);
-        if (i === 0 || i === 4) {
-          add(bar, 0, "enemy_perc", "crash", 49, 5.0, 0.82, null);
-        }
-        addStrings(bar, 0, ch, 7.0, 0.68);
-        addStrings(bar, 8, ch, 7.0, 0.66);
-        addHarpPattern(bar, ch, (i === 0 || i === 4) ? "gliss" : "dance", 0.90);
-        add(bar, 0, "nature_perc", "taiko", 45, 2.2, 0.80, null);
-        add(bar, 8, "nature_perc", "taiko", 45, 2.0, 0.74, null);
-        addAllyChordPhrase(bar, ch, secAAlly[i], 1.00, "triad");
-      }
-
-      // =====================================================================
-      // SECTION A' (Bars 16-23): 情熱のステップ — Joyful Festival Lift (C major -> E7)!
-      // =====================================================================
-      const secA2Chords = ["C", "G", "Am", "E7", "F", "G", "C", "E7"];
-      const secA2Ally = [
-        [[0,"G5",3,1.08,{scoop:true}],[3,"C6",1,1.04],[4,"E6",3,1.12],[8,"G6",4,1.14,{scoop:true}],[12,"E6",2,1.06],[14,"C6",2,1.02]],
-        [[0,"D6",3,1.08],[3,"G6",1,1.12],[4,"B5",2,1.02],[6,"D6",2,1.08],[8,"G6",3,1.14,{scoop:true}],[11,"F6",1,1.04],[12,"D6",4,1.08]],
-        [[0,"E6",4,1.10,{scoop:true}],[4,"C6",2,1.02],[6,"A5",2,0.98],[8,"E6",2,1.08],[10,"C6",1,1.00],[11,"D6",1,1.02],[12,"E6",4,1.12]],
-        [[0,"G#5",2,1.04],[2,"B5",1,1.02],[3,"E6",1,1.10],[4,"B5",3,1.06],[8,"E6",3,1.12,{scoop:true}],[12,"D6",2,1.06],[14,"B5",2,1.02]],
-        [[0,"C6",3,1.08],[3,"F6",1,1.12],[4,"A5",2,1.02],[6,"C6",2,1.08],[8,"F6",4,1.14,{scoop:true}],[12,"E6",1,1.06],[13,"D6",1,1.04],[14,"C6",2,1.06]],
-        [[0,"D6",4,1.10,{scoop:true}],[4,"G6",2,1.14],[6,"D6",2,1.06],[8,"B5",2,1.02],[10,"D6",2,1.08],[12,"G6",4,1.14]],
-        [[0,"E6",3,1.12,{scoop:true}],[3,"G6",1,1.14],[4,"C6",2,1.04],[6,"E6",2,1.10],[8,"G6",4,1.14,{scoop:true}],[12,"E6",2,1.06],[14,"C6",2,1.02]],
-        [[0,"G#6",4,1.14,{scoop:true}],[4,"E6",2,1.08],[6,"B5",2,1.04],[8,"G#6",3,1.14,{scoop:true}],[12,"E6",3,1.08]]
-      ];
-      const secA2Trumpet = [
-        [[0,"E5",2,1.00],[4,"G5",2,1.02],[8,"C5",2,0.96],[12,"G5",2,1.02]],
-        [[0,"D5",2,0.98],[4,"B4",2,0.94],[8,"D5",2,1.00],[12,"G5",2,1.04]],
-        [[0,"C5",2,0.98],[6,"E5",2,1.02],[10,"A5",2,1.06],[14,"E5",2,0.98]],
-        [[0,"E5",2,1.02],[4,"G#5",2,1.06],[8,"B5",3,1.08],[14,"G#5",2,1.00]],
-        [[0,"F5",2,1.02],[6,"A5",2,1.06],[12,"C5",2,0.98]],
-        [[0,"G5",2,1.04],[6,"B5",2,1.06],[12,"D5",2,1.00]],
-        [[0,"E5",3,1.04],[6,"G5",2,1.06],[10,"C5",2,1.00],[12,"E5",2,1.04]],
-        [[0,"E5",2,1.06],[3,"F5",1,0.98],[4,"E5",2,1.04],[8,"G#5",3,1.10],[12,"E5",3,1.06]]
-      ];
-
-      for (let i = 0; i < 8; i++) {
-        const bar = 16 + i;
-        const ch = secA2Chords[i];
-        addGuitarComp(bar, ch, "rumba", 1.02);
-        addFlamencoGroove(bar, "festival", i >= 4 ? 1.06 : 1.02, { roll: (i === 3 || i === 7) });
-        addFlamencoBass(bar, ch, "festival", 1.04);
-        addAccordionComp(bar, ch, "offbeat", 0.92);
-        addMatadorTrumpet(bar, secA2Trumpet[i], 0.94);
-        if (i === 0 || i === 4) {
-          add(bar, 0, "enemy_perc", "crash", 49, 5.5, 0.88, null);
-        }
-        addStrings(bar, 0, ch, 7.2, 0.78);
-        addStrings(bar, 8, ch, 7.2, 0.76);
-        addHarpPattern(bar, ch, (i === 0 || i === 4) ? "gliss" : "dance", 0.94);
-        add(bar, 0, "nature_perc", "taiko", 45, 2.2, 0.86, null);
-        add(bar, 8, "nature_perc", "taiko", 45, 2.0, 0.82, null);
-        addAllyChordPhrase(bar, ch, secA2Ally[i], 1.02, "power");
-      }
-
-      // =====================================================================
-      // SECTION B (Bars 24-31): 月夜のフラメンコ — Intimate Arpeggio -> Rising Fire!
-      // Bars 24-27 (B_calm): NO Kick, NO Cajón_lo, NO Trumpet, NO Accordion, NO Bass!
-      // =====================================================================
-      const secBCalmChords = ["Dm", "Am", "E7", "Am"];
-      const secBCalmAlly = [
-        [[0,"F5",6,0.82,{scoop:true}],[8,"A5",4,0.84],[13,"G5",3,0.74]],
-        [[0,"E5",6,0.82],[8,"C6",5,0.86,{scoop:true}],[14,"A5",2,0.74]],
-        [[0,"G#5",4,0.82,{scoop:true}],[4,"B5",4,0.80],[8,"E6",6,0.86,{scoop:true}]],
-        [[0,"C6",6,0.84],[8,"A5",3,0.76],[11,"G#5",2,0.72],[13,"A5",3,0.72]]
-      ];
-      for (let i = 0; i < 4; i++) {
-        const bar = 24 + i;
-        const ch = secBCalmChords[i];
-        addGuitarComp(bar, ch, "arpeggio", 0.56);
-        addFlamencoGroove(bar, "soft_palmas", 0.72);
-        addStrings(bar, 0, ch, 14.5, 0.34);
-        addHarpPattern(bar, ch, i === 0 ? "gliss" : "calm", 0.72);
-        addAllyChordPhrase(bar, ch, secBCalmAlly[i], 0.74, "gentle");
-      }
-
-      const secBBuildChords = ["Dm", "Am", "F", "E7"];
-      const secBBuildAlly = [
-        [[0,"D5",4,0.88],[4,"F5",2,0.86],[6,"A5",2,0.92],[8,"D6",5,0.98,{scoop:true}],[14,"C6",2,0.92]],
-        [[0,"E5",4,0.92],[4,"A5",3,0.98],[8,"C6",4,1.02,{scoop:true}],[12,"A5",1,0.94],[13,"B5",1,0.98],[14,"C6",2,1.02]],
-        [[0,"F6",4,1.06,{scoop:true}],[6,"C6",2,1.00],[8,"A5",2,0.96],[10,"C6",2,1.02],[12,"F6",4,1.08]],
-        [[0,"B5",2,1.02],[2,"D6",2,1.06],[4,"E6",4,1.10,{scoop:true}],[9,"G#6",1,1.04],[10,"E6",2,1.06],[12,"G#6",3,1.12]]
-      ];
-      for (let i = 0; i < 4; i++) {
-        const bar = 28 + i;
-        const ch = secBBuildChords[i];
-        const grow = 0.62 + i * 0.14;
-        addGuitarComp(bar, ch, i < 2 ? "arpeggio" : "rumba", grow);
-        addFlamencoGroove(bar, i < 2 ? "rumba" : "festival", 0.56 + i * 0.16, { roll: i >= 2 });
-        addFlamencoBass(bar, ch, i < 2 ? "sustain" : "rumba", 0.58 + i * 0.14);
-        addAccordionComp(bar, ch, i < 2 ? "hold" : "rumba", 0.52 + i * 0.14);
-        if (i >= 2) {
-          addMatadorTrumpet(bar, i === 2
-            ? [[0,"F5",3,0.84],[8,"A5",4,0.92]]
-            : [[0,"E5",2,0.96],[3,"F5",1,0.92],[4,"E5",2,0.98],[8,"G#5",3,1.08,{scoop:true}],[12,"B5",3,1.10]], 0.92);
-        }
-        if (i === 3) {
-          for (const s of [12, 13, 14, 15]) add(bar, s, "nature_perc", "taiko", 45, 0.9, 0.72 + (s - 12) * 0.08, null);
-        }
-        addStrings(bar, 0, ch, 14.0, 0.48 + i * 0.10);
-        addHarpPattern(bar, ch, i < 2 ? "calm" : "dance", 0.78 + i * 0.06);
-        addAllyChordPhrase(bar, ch, secBBuildAlly[i], 0.94, i < 2 ? "duet" : "triad");
-      }
-
-      // =====================================================================
-      // SECTION C (Bars 32-39): 灼熱の応酬 — Fiery Duel & Stop-Time "¡Olé!" Breaks!
-      // =====================================================================
-      const secCChords = ["Am", "E7", "F", "E7", "Dm", "Am", "F", "E7"];
-      const secCAlly = [
-        [[0,"A5",3,1.08,{scoop:true}],[3,"C6",1,1.02],[4,"E6",4,1.10],[9,"D6",1,0.98],[10,"C6",2,1.02],[12,"A6",4,1.12,{scoop:true}]],
-        [[0,"G#5",4,1.08,{scoop:true}],[6,"B5",2,1.02],[8,"E6",2,1.08],[10,"G#6",2,1.12],[12,"F6",1,1.04],[13,"E6",1,1.04],[14,"D6",2,1.06]],
-        [[0,"C6",6,1.12,{scoop:true}],[8,"A5",1,1.02],[9,"C6",1,1.06],[10,"F6",2,1.12],[12,"E6",4,1.08]],
-        [[0,"E6",4,1.10,{scoop:true}],[6,"B5",2,1.02],[8,"G#5",2,1.00],[10,"B5",2,1.04],[12,"E6",4,1.10]],
-        [[0,"D6",2,1.06],[2,"F6",1,1.08],[3,"A5",1,1.00],[4,"D6",4,1.08],[8,"F6",5,1.12,{scoop:true}],[14,"D6",2,1.04]],
-        [[0,"E6",4,1.10],[6,"C6",2,1.02],[8,"A6",4,1.14,{scoop:true}],[12,"E6",1,1.06],[13,"C6",1,1.02],[14,"A5",2,1.00]],
-        [[0,"F6",6,1.12,{scoop:true}],[8,"C6",1,1.04],[9,"F6",1,1.08],[10,"A5",2,1.04],[12,"F6",4,1.12]],
-        [[0,"G#6",2,1.12],[2,"E6",1,1.08],[3,"B5",1,1.04],[4,"E6",4,1.10],[8,"G#6",3,1.14,{scoop:true}],[12,"E6",3,1.08]]
-      ];
-      for (let i = 0; i < 8; i++) {
-        const bar = 32 + i;
-        const ch = secCChords[i];
-        const isStop = (i === 2 || i === 6);
-        if (isStop) {
-          // Exhilarating ¡Olé! Stop-Time Break: Beat 0 Slam -> Picado/Harp -> Castanet Roll Re-entry!
-          addRasgueado(bar, 0, ch, "down", 1.12, 3.6);
-          add(bar, 0, "enemy_perc", "crash", 49, 5.5, 0.96, null);
-          add(bar, 0, "enemy_perc", "kick", 36, 1.4, 1.10, null);
-          add(bar, 0, "enemy_perc", "cajon_lo", 64, 1.4, 1.10, null);
-          add(bar, 0, "enemy_perc", "clap", 39, 0.9, 1.04, null);
-          addFlamencoBass(bar, ch, "stop", 1.06);
-          addAccordionComp(bar, ch, "rumba", 0.96, 4);
-          addMatadorTrumpet(bar, [[0,"F5",3,1.10,{scoop:true}],[8,"F5",2,1.04],[10,"A5",2,1.08],[12,"C6",3,1.10]], 0.98);
-          addGuitarPicado(bar, [[4,"A4",1,0.96],[5,"C5",1,0.98],[6,"F5",1,1.02],[7,"A5",1,1.06]], 1.00);
-          addRasgueado(bar, 8, ch, "down", 1.06, 2.2);
-          addRasgueado(bar, 12, ch, "up", 1.08, 2.2);
-          add(bar, 8, "enemy_perc", "cajon_lo", 64, 1.2, 1.06, null);
-          add(bar, 8, "enemy_perc", "clap", 39, 0.8, 0.96, null);
-          add(bar, 10, "enemy_perc", "cajon_hi", 62, 0.9, 1.04, null);
-          add(bar, 12, "enemy_perc", "castanet_roll", 85, 1.5, 1.08, null);
-          add(bar, 14, "enemy_perc", "clap", 39, 0.8, 1.02, null);
-          addHarpPattern(bar, ch, "gliss", 1.00);
-          addStrings(bar, 8, ch, 6.8, 0.78);
-          add(bar, 0, "nature_perc", "taiko", 45, 2.6, 0.92, null);
-        } else {
-          addGuitarComp(bar, ch, "rumba", 1.02);
-          if (i === 1 || i === 5 || i === 7) {
-            addGuitarPicado(bar, [[12,"B4",1,0.98],[13,"D5",1,1.02],[14,"E5",1,1.04],[15,"G#5",1,1.08]], 1.00);
-          }
-          addFlamencoGroove(bar, "festival", 1.04, { roll: (i % 2 === 1) });
-          addFlamencoBass(bar, ch, "festival", 1.04);
-          addAccordionComp(bar, ch, "offbeat", 0.92);
-          addMatadorTrumpet(bar, i === 0
-            ? [[0,"A5",3,1.04,{scoop:true}],[4,"E5",2,0.98],[8,"A5",2,1.06],[12,"C5",2,0.98]]
-            : i === 3 || i === 7
-            ? [[0,"E5",2,1.04],[3,"F5",1,0.98],[4,"G#5",2,1.08],[8,"E5",3,1.04],[12,"G#5",3,1.10]]
-            : [[0,"D5",2,1.00],[6,"A5",2,1.04],[12,"F5",2,1.02]], 0.94);
-          if (i === 0 || i === 4) {
-            add(bar, 0, "enemy_perc", "crash", 49, 5.0, 0.88, null);
-          }
-          addStrings(bar, 0, ch, 7.0, 0.72);
-          addStrings(bar, 8, ch, 7.0, 0.70);
-          addHarpPattern(bar, ch, "dance", 0.92);
-          add(bar, 0, "nature_perc", "taiko", 45, 2.2, 0.84, null);
-          add(bar, 8, "nature_perc", "taiko", 45, 2.0, 0.82, null);
-        }
-        addAllyChordPhrase(bar, ch, secCAlly[i], 1.00, "power");
-      }
-
-      // =====================================================================
-      // SECTION D (Bars 40-47): 紅蓮大祭典 — Grand Joyful Climax!
-      // (Bar 47 keeps Beat-4 courtyard reverb breath for seamless loop seam)
-      // =====================================================================
-      const secDChords = ["Am", "G", "F", "E7", "C", "G", "F", "E7"];
-      const secDAlly = [
-        [[0,"A5",4,1.10,{scoop:true}],[4,"C6",2,1.06],[6,"E6",2,1.12],[8,"A6",4,1.14,{scoop:true}],[12,"E6",1,1.06],[13,"G6",1,1.08],[14,"A6",2,1.14]],
-        [[0,"G6",5,1.12],[6,"D6",2,1.04],[8,"G6",2,1.10],[10,"B5",2,1.04],[12,"D6",4,1.10]],
-        [[0,"F6",2,1.12,{scoop:true}],[2,"A5",2,1.04],[4,"C6",4,1.10],[8,"F6",4,1.14,{scoop:true}],[12,"E6",1,1.06],[13,"D6",1,1.06],[14,"C6",2,1.04]],
-        [[0,"E6",4,1.12,{scoop:true}],[4,"G#5",2,1.04],[6,"B5",2,1.06],[8,"E6",2,1.10],[10,"G#6",2,1.14],[12,"E6",4,1.10]],
-        [[0,"G6",4,1.14,{scoop:true}],[4,"E6",2,1.08],[6,"C6",2,1.04],[8,"G6",4,1.14],[12,"F6",1,1.08],[13,"E6",1,1.06],[14,"G6",2,1.12]],
-        [[0,"B5",2,1.06],[2,"D6",1,1.04],[3,"G6",1,1.12],[4,"D6",4,1.08],[8,"G6",5,1.14,{scoop:true}],[14,"D6",2,1.06]],
-        [[0,"F6",4,1.12,{scoop:true}],[4,"C6",2,1.06],[6,"A5",2,1.04],[8,"F6",4,1.14,{scoop:true}],[12,"E6",2,1.08],[14,"C6",2,1.06]],
-        [[0,"E6",4,1.14,{scoop:true}],[4,"G#6",2,1.14],[6,"E6",2,1.10],[8,"G#6",3,1.14,{scoop:true}]] // ends cleanly at step 11!
-      ];
-      const secDTrumpet = [
-        [[0,"A5",3,1.08,{scoop:true}],[6,"E5",2,1.02],[8,"A5",3,1.10],[12,"C5",2,1.00]],
-        [[0,"G5",3,1.06],[6,"D5",2,1.00],[8,"G5",3,1.08],[12,"B5",2,1.06]],
-        [[0,"F5",3,1.08],[6,"C5",2,1.00],[8,"F5",3,1.10],[12,"A5",2,1.06]],
-        [[0,"G#5",3,1.10,{scoop:true}],[4,"E5",2,1.04],[8,"G#5",3,1.12],[12,"B5",3,1.10]],
-        [[0,"C6",3,1.10,{scoop:true}],[6,"G5",2,1.04],[8,"E5",3,1.06],[12,"G5",2,1.06]],
-        [[0,"D5",2,1.02],[4,"G5",3,1.08],[8,"B5",3,1.10],[12,"G5",2,1.04]],
-        [[0,"A5",3,1.08],[6,"F5",2,1.04],[8,"C6",3,1.10],[12,"F5",2,1.04]],
-        [[0,"E5",3,1.10,{scoop:true}],[4,"G#5",2,1.10],[8,"G#5",2.8,1.14,{scoop:true}]]
-      ];
-
-      for (let i = 0; i < 8; i++) {
-        const bar = 40 + i;
-        const ch = secDChords[i];
+        const ch = proChords[i];
         if (i === 7) {
-          // Triumphant Beat-3 tutti "¡Olé!" stab -> Beat-4 reverb breath into Bar 8!
-          addGuitarComp(bar, ch, "rumba", 1.06, 10);
-          addFlamencoGroove(bar, "festival", 1.08, { maxStep: 11, roll: false });
-          add(bar, 8, "enemy_perc", "clap", 39, 0.8, 1.08, null);
-          add(bar, 8, "enemy_perc", "castanet", 85, 0.8, 1.08, null);
-          add(bar, 9, "enemy_perc", "castanet", 85, 0.8, 1.10, null);
-          add(bar, 10, "enemy_perc", "castanet", 85, 0.8, 1.12, null);
-          addFlamencoBass(bar, ch, "festival", 1.08, 10);
-          addAccordionComp(bar, ch, "rumba", 1.00, 10);
-          addMatadorTrumpet(bar, secDTrumpet[i], 1.02);
-          addStrings(bar, 0, ch, 7.0, 0.86);
-          addStrings(bar, 8, ch, 3.2, 0.86);
-          addHarpPattern(bar, ch, "dance", 0.98, 11);
-          for (const s of [0, 8]) add(bar, s, "nature_perc", "taiko", 45, 2.8, 0.94, null);
-          addAllyChordPhrase(bar, ch, secDAlly[i], 1.04, "power");
+          addRasgueado(i, 0, "E7", "down", 1.10, 3.6);
+          addGuitarPicado(i, [[4,"E4",1,0.92],[5,"F4",1,0.94],[6,"G#4",1,0.98],[7,"B4",1,1.02],[8,"D5",1,1.06],[9,"E5",1,1.08],[10,"F5",1,1.10],[11,"E5",1,1.12]], 1.02);
+          add(i, 0, "enemy_perc", "clap", 39, 0.8, 0.94, null);
+          add(i, 4, "enemy_perc", "clap", 39, 0.8, 0.96, null);
+          add(i, 8, "enemy_perc", "castanet_roll", 85, 1.8, 1.04, null);
+          add(i, 10, "enemy_perc", "clap", 39, 0.8, 1.02, null);
+        } else {
+          addGuitarComp(i, ch, "solo_intro", 0.96 + i * 0.015);
+          if (i >= 1) {
+            add(i, 0, "enemy_perc", "clap", 39, 0.8, 0.72 + i * 0.03, null);
+            add(i, 6, "enemy_perc", "clap", 39, 0.8, 0.76 + i * 0.03, null);
+          }
+          if (i === 2 || i === 5) add(i, 8, "enemy_perc", "castanet_roll", 85, 1.6, 0.88 + i * 0.02, null);
+          if (i >= 4) {
+            add(i, 4, "enemy_perc", "castanet", 85, 0.6, 0.76, null);
+            add(i, 10, "enemy_perc", "clap", 39, 0.8, 0.86, null);
+          }
+        }
+      }
+
+      // =====================================================================
+      // ACT I (Bars 8-19, 12 bars): 陽気な舞曲 — Lyrical, Singing, Breathing Theme!
+      // (Bar 8 step 0 holds bold A5 triad dur=6 {scoop:true} for Piano decay check!)
+      // =====================================================================
+      const act1Chords = ["Am","G","F","E7", "C","G","Dm","E7", "Am","F","G","E7"];
+      const act1Ally = [
+        // Phrase A: soaring lyrical arc
+        [[0,"A5",6,1.06,{scoop:true}],[6,"C6",4,1.02],[10,"B5",2,0.94]],
+        [[0,"G5",6,1.00],[6,"A5",2,0.96],[8,"B5",4,1.04]],
+        [[0,"A5",8,1.04,{scoop:true}],[8,"G5",2,0.94],[10,"F5",2,0.92]],
+        [[0,"E5",8,1.00]], // Bar 11 breathes on steps 8..11!
+        // Phrase B: lifted C-major sigh -> tender answer -> guitar picado reply!
+        [[0,"C6",6,1.06,{scoop:true}],[6,"E6",4,1.08],[10,"D6",2,0.96]],
+        [[0,"B5",6,1.02],[8,"G5",4,0.96]],
+        [[0,"F5",4,0.98],[4,"A5",4,1.04],[8,"C6",4,1.06]],
+        [[0,"B5",6,1.02]], // Bar 15 rests steps 6..11 (guitar picado answers!)
+        // Phrase C: triumphant dancing cadence
+        [[0,"A5",4,1.06,{scoop:true}],[4,"C6",4,1.08],[8,"E6",4,1.10]],
+        [[0,"F6",6,1.12,{scoop:true}],[6,"E6",2,1.00],[8,"C6",4,1.02]],
+        [[0,"D6",6,1.08],[6,"B5",4,1.02],[10,"D6",2,1.04]],
+        [[0,"E6",8,1.10,{scoop:true}]] // Bar 19 breathes steps 8..11 into Act II!
+      ];
+      for (let i = 0; i < 12; i++) {
+        const bar = 8 + i;
+        const ch = act1Chords[i];
+        addGuitarComp(bar, ch, "compas", 0.96);
+        if (i === 7) {
+          addGuitarPicado(bar, [[6,"E4",1,0.96],[7,"F4",1,0.98],[8,"G#4",1,1.02],[9,"B4",1,1.04],[10,"E5",2,1.08]], 1.00);
+        } else if (i === 11) {
+          addGuitarPicado(bar, [[8,"B4",1,0.98],[9,"D5",1,1.00],[10,"E5",1,1.04],[11,"G#5",1,1.06]], 1.00);
+        }
+        addFlamencoGroove(bar, "dance", (i === 3 || i === 7 || i === 11) ? 1.00 : 0.94, { roll: (i % 4 === 3) });
+        addFlamencoBass(bar, ch, "dance", 0.94);
+        addAccordionComp(bar, ch, i % 4 === 3 ? "hold" : "dance", 0.80);
+        if (i === 3 || i === 11) {
+          addMatadorTrumpet(bar, [[6,"E5",2,0.92],[8,"G#5",3,0.98]], 0.86);
+        }
+        if (i === 0 || i === 4 || i === 8) {
+          add(bar, 0, "enemy_perc", "crash", 49, 4.8, 0.78, null);
+        }
+        addStrings(bar, 0, ch, 10.8, 0.62);
+        addHarpPattern(bar, ch, (i === 0 || i === 4 || i === 8) ? "gliss" : "dance", 0.86);
+        add(bar, 0, "nature_perc", "taiko", 45, 2.2, 0.72, null);
+        addAllyChordPhrase(bar, ch, act1Ally[i], 1.02, "lyrical");
+      }
+
+      // =====================================================================
+      // ACT II (Bars 20-31, 12 bars): 掛け合いステップ — True Call & Response!
+      // Bars 20-21 & 24-25: ALLY COMPLETELY RESTS (Enemy Trumpet/Guitar showcase!)
+      // Bars 22-23 & 26-27: Trumpet RESTS (Ally answers lyrically!)
+      // Bars 28-31: Joyful duet climb into A-MAJOR Sun Fiesta!
+      // =====================================================================
+      const act2Chords = ["Dm","Am","E7","Am", "F","C","G","E7", "Dm","E7","F","E7"];
+      for (let i = 0; i < 12; i++) {
+        const bar = 20 + i;
+        const ch = act2Chords[i];
+        const enemySolo = (i === 0 || i === 1 || i === 4 || i === 5);
+        const allySolo = (i === 2 || i === 3 || i === 6 || i === 7);
+
+        addGuitarComp(bar, ch, "compas", 0.96);
+        addFlamencoGroove(bar, i >= 8 ? "fiesta" : "dance", 0.98, { roll: (i === 1 || i === 3 || i === 5 || i === 7 || i === 11) });
+        addFlamencoBass(bar, ch, "dance", 0.96);
+        addAccordionComp(bar, ch, enemySolo ? "dance" : "hold", enemySolo ? 0.90 : 0.74);
+
+        if (enemySolo) {
+          if (i === 0) {
+            addMatadorTrumpet(bar, [[0,"F5",3,1.02,{scoop:true}],[4,"E5",2,0.96],[6,"D5",4,1.00]], 0.98);
+            addGuitarPicado(bar, [[8,"A4",1,0.96],[9,"D5",1,0.98],[10,"F5",2,1.02]], 0.98);
+          } else if (i === 1) {
+            addMatadorTrumpet(bar, [[0,"E5",4,1.04,{scoop:true}],[4,"C5",2,0.96],[6,"A4",4,0.98]], 0.98);
+            addGuitarPicado(bar, [[8,"C5",1,0.96],[9,"E5",1,1.00],[10,"A5",2,1.04]], 0.98);
+          } else if (i === 4) {
+            addMatadorTrumpet(bar, [[0,"A5",3,1.04,{scoop:true}],[4,"G5",2,0.96],[6,"F5",4,1.02]], 0.98);
+          } else if (i === 5) {
+            addMatadorTrumpet(bar, [[0,"G5",3,1.02],[4,"E5",2,0.98],[6,"C5",4,1.00]], 0.98);
+            addGuitarPicado(bar, [[8,"G4",1,0.96],[9,"C5",1,1.00],[10,"E5",2,1.04]], 0.98);
+          }
+          // ALLY COMPLETELY RESTS on bars 20, 21, 24, 25!
+          addStrings(bar, 0, ch, 10.5, 0.36);
+        } else if (allySolo) {
+          // Trumpet rests — warm lyrical Ally answer!
+          addStrings(bar, 0, ch, 10.8, 0.66);
+          addHarpPattern(bar, ch, "dance", 0.90);
+          if (i === 2) {
+            addAllyChordPhrase(bar, ch, [[0,"G#5",6,1.04,{scoop:true}],[6,"B5",4,1.06],[10,"E6",2,1.02]], 1.02, "lyrical");
+          } else if (i === 3) {
+            addAllyChordPhrase(bar, ch, [[0,"C6",6,1.06,{scoop:true}],[6,"A5",6,1.02]], 1.02, "lyrical");
+          } else if (i === 6) {
+            addAllyChordPhrase(bar, ch, [[0,"B5",4,1.04],[4,"D6",4,1.08,{scoop:true}],[8,"G6",4,1.10]], 1.04, "lyrical");
+          } else if (i === 7) {
+            addAllyChordPhrase(bar, ch, [[0,"E6",8,1.10,{scoop:true}]], 1.04, "lyrical");
+          }
+        } else {
+          // Bars 28-31: Joyful duet climb toward A MAJOR!
+          addStrings(bar, 0, ch, 10.8, 0.72);
+          addHarpPattern(bar, ch, i === 8 ? "gliss" : "dance", 0.92);
+          add(bar, 0, "nature_perc", "taiko", 45, 2.2, 0.80, null);
+          const duetTrp = [
+            [[0,"D5",4,0.96],[6,"F5",4,1.00]],
+            [[0,"E5",4,0.98],[6,"G#5",4,1.02]],
+            [[0,"F5",4,1.00],[6,"A5",4,1.04]],
+            [[0,"E5",3,1.02],[4,"G#5",3,1.06],[8,"B5",4,1.10,{scoop:true}]]
+          ];
+          addMatadorTrumpet(bar, duetTrp[i - 8], 0.94);
+          const duetAlly = [
+            [[0,"F5",6,1.04,{scoop:true}],[6,"A5",6,1.06]],
+            [[0,"G#5",6,1.06],[6,"B5",6,1.08]],
+            [[0,"C6",6,1.08,{scoop:true}],[6,"A5",4,1.04],[10,"C6",2,1.06]],
+            [[0,"E6",4,1.10,{scoop:true}],[4,"F#6",4,1.12],[8,"G#6",4,1.14]]
+          ];
+          addAllyChordPhrase(bar, ch, duetAlly[i - 8], 1.02, "lyrical");
+        }
+      }
+
+      // =====================================================================
+      // ACT III (Bars 32-43, 12 bars): 太陽のフィエスタ — RADIANT A MAJOR!
+      // Sweeping, joyous, singable melodies in bright sunlight!
+      // =====================================================================
+      const act3Chords = ["A","E","F#m","C#m", "D","A","Bm","E7", "A","D","E","A"];
+      const act3Ally = [
+        [[0,"A5",6,1.10,{scoop:true}],[6,"C#6",4,1.08],[10,"E6",2,1.04]],
+        [[0,"G#6",6,1.12,{scoop:true}],[6,"E6",4,1.06],[10,"B5",2,1.00]],
+        [[0,"C#6",8,1.10],[8,"A5",4,1.04]],
+        [[0,"G#5",6,1.04]], // Bar 35 sunlit breath on steps 6..11!
+        [[0,"F#6",6,1.12,{scoop:true}],[6,"D6",4,1.06],[10,"A5",2,1.02]],
+        [[0,"E6",6,1.10,{scoop:true}],[6,"C#6",4,1.06],[10,"A5",2,1.02]],
+        [[0,"D6",4,1.08],[4,"F#6",4,1.12],[8,"B5",4,1.04]],
+        [[0,"E6",8,1.12,{scoop:true}]], // Bar 39 sunlit breath on steps 8..11!
+        [[0,"A6",6,1.14,{scoop:true}],[6,"E6",4,1.08],[10,"C#6",2,1.04]],
+        [[0,"F#6",6,1.12],[6,"D6",6,1.08]],
+        [[0,"G#6",6,1.14,{scoop:true}],[6,"B5",4,1.04],[10,"E6",2,1.08]],
+        [[0,"A6",8,1.14,{scoop:true}]] // Resolves cleanly before Zapateado!
+      ];
+      for (let i = 0; i < 12; i++) {
+        const bar = 32 + i;
+        const ch = act3Chords[i];
+        addGuitarComp(bar, ch, "compas", 1.00);
+        addFlamencoGroove(bar, "fiesta", 1.02, { roll: (i === 3 || i === 7 || i === 11) });
+        addFlamencoBass(bar, ch, "fiesta", 1.02);
+        addAccordionComp(bar, ch, i % 4 === 3 ? "hold" : "dance", 0.88);
+        if (i === 0 || i === 4 || i === 8) {
+          add(bar, 0, "enemy_perc", "crash", 49, 5.2, 0.86, null);
+        }
+        if (i % 2 === 0 || i === 11) {
+          const trNotes = [
+            [[0,"C#5",3,0.96],[6,"E5",4,1.00]],
+            [[0,"A4",4,0.96],[6,"C#5",4,1.00]],
+            [[0,"D5",4,0.98],[6,"F#5",4,1.02]],
+            [[0,"D5",4,0.98],[6,"B4",4,0.96]],
+            [[0,"C#5",4,1.00],[6,"E5",4,1.02]],
+            [[0,"E5",4,1.02],[6,"G#5",4,1.04]],
+            [[0,"C#5",4,1.04],[6,"A5",4,1.08]]
+          ];
+          const pick = i === 11 ? 6 : Math.floor(i / 2);
+          addMatadorTrumpet(bar, trNotes[pick], 0.90);
+        }
+        addStrings(bar, 0, ch, 10.8, 0.78);
+        addHarpPattern(bar, ch, (i === 0 || i === 4 || i === 8) ? "gliss" : "dance", 0.94);
+        add(bar, 0, "nature_perc", "taiko", 45, 2.4, 0.82, null);
+        addAllyChordPhrase(bar, ch, act3Ally[i], 1.04, "fiesta");
+      }
+
+      // =====================================================================
+      // ACT IV (Bars 44-51, 8 bars): 嵐のサパテアード — Raw Footwork & Re-ignition!
+      // Bars 44-47 (Zapateado): NO Bass, NO Trumpet, NO Accordion, NO Strings, NO Harp, NO Kick!
+      // =====================================================================
+      const zapChords = ["E7", "F", "E7", "F"];
+      for (let i = 0; i < 4; i++) {
+        const bar = 44 + i;
+        const ch = zapChords[i];
+        addGuitarComp(bar, ch, "zapateado", 0.76);
+        if (i === 1 || i === 3) {
+          addGuitarPicado(bar, [[6,"E4",1,0.88],[7,"F4",1,0.90],[8,"G#4",1,0.94],[9,"B4",1,0.96],[10,"C5",1,0.98],[11,"B4",1,0.94]], 0.90);
+        }
+        addFlamencoGroove(bar, "zapateado", 0.78, { roll: (i === 1 || i === 3) });
+        const sparseAlly = i % 2 === 0
+          ? [[0,"E5",4,0.82,{scoop:true}],[8,"G#5",2,0.78]]
+          : [[0,"F5",4,0.82],[6,"A5",2,0.80]];
+        addAllyChordPhrase(bar, ch, sparseAlly, 0.84, "sparse");
+      }
+
+      // Bars 48-51: Band surges back with driving 3/4 hemiola unison crescendo!
+      const bldChords = ["Dm", "E7", "F", "E7"];
+      for (let i = 0; i < 4; i++) {
+        const bar = 48 + i;
+        const ch = bldChords[i];
+        const grow = 0.78 + i * 0.08;
+        addGuitarComp(bar, ch, "compas", grow + 0.06);
+        addFlamencoGroove(bar, i >= 2 ? "fiesta" : "dance", grow, { roll: (i >= 2) });
+        addFlamencoBass(bar, ch, "dance", grow);
+        addAccordionComp(bar, ch, "dance", grow * 0.92);
+        addMatadorTrumpet(bar, i === 3
+          ? [[0,"E5",3,1.02],[4,"G#5",3,1.08],[8,"B5",4,1.12,{scoop:true}]]
+          : [[0, i===0?"D5":i===1?"E5":"F5", 4, 0.92 + i * 0.04], [6, i===0?"F5":i===1?"G#5":"A5", 4, 0.94 + i * 0.04]], 0.92);
+        addStrings(bar, 0, ch, 10.8, 0.56 + i * 0.08);
+        addHarpPattern(bar, ch, "dance", 0.82 + i * 0.05);
+        if (i >= 2) {
+          for (const s of [0, 4, 8]) add(bar, s, "nature_perc", "taiko", 45, 1.8, 0.74 + s * 0.02, null);
+        }
+        const bldAlly = [
+          [[0,"D5",4,0.92],[4,"F5",4,0.96],[8,"A5",4,1.00]],
+          [[0,"E5",4,0.96],[4,"G#5",4,1.00],[8,"B5",4,1.04]],
+          [[0,"C6",6,1.06,{scoop:true}],[6,"A5",6,1.04]],
+          [[0,"B5",4,1.06],[4,"E6",4,1.10],[8,"G#6",4,1.14]]
+        ];
+        addAllyChordPhrase(bar, ch, bldAlly[i], 0.98, "lyrical");
+      }
+
+      // =====================================================================
+      // ACT V — FINALE (Bars 52-63, 12 bars): 紅蓮のロンド — Grand Rondo Climax!
+      // Reprises Act I's memorable melody at FULL ecstatic Fiesta energy!
+      // (Bar 63 stops cleanly at step 8 leaving steps 8..11 empty for seamless loop!)
+      // =====================================================================
+      const finChords = ["Am","G","F","E7", "C","G","F","E7", "Dm","Am","F","E7"];
+      const finAlly = [
+        [[0,"A5",6,1.12,{scoop:true}],[6,"C6",4,1.08],[10,"E6",2,1.06]],
+        [[0,"G6",6,1.14,{scoop:true}],[6,"D6",4,1.06],[10,"B5",2,1.02]],
+        [[0,"A5",6,1.10],[6,"C6",4,1.08],[10,"F6",2,1.12]],
+        [[0,"E6",8,1.14,{scoop:true}],[8,"B5",4,1.04]],
+        [[0,"C6",6,1.12,{scoop:true}],[6,"E6",4,1.12],[10,"G6",2,1.14]],
+        [[0,"G6",6,1.14,{scoop:true}],[6,"D6",4,1.06],[10,"B5",2,1.02]],
+        [[0,"F6",6,1.14,{scoop:true}],[6,"C6",4,1.08],[10,"A5",2,1.04]],
+        [[0,"E6",8,1.14,{scoop:true}]],
+        [[0,"D6",4,1.10],[4,"F6",4,1.14],[8,"A6",4,1.14,{scoop:true}]],
+        [[0,"E6",6,1.12],[6,"C6",4,1.08],[10,"A5",2,1.04]],
+        [[0,"F6",6,1.14,{scoop:true}],[6,"C6",4,1.08],[10,"F6",2,1.12]],
+        [[0,"E6",4,1.14,{scoop:true}],[4,"G#6",4,1.14,{scoop:true}]] // ends cleanly at step 8!
+      ];
+      for (let i = 0; i < 12; i++) {
+        const bar = 52 + i;
+        const ch = finChords[i];
+        if (i === 11) {
+          // Triumphant Beat-2 tutti "¡Olé!" stab -> clean reverb breath on steps 8..11!
+          addGuitarComp(bar, ch, "compas", 1.06, 7);
+          addFlamencoGroove(bar, "fiesta", 1.08, { maxStep: 8, roll: false });
+          add(bar, 4, "enemy_perc", "clap", 39, 0.8, 1.08, null);
+          add(bar, 4, "enemy_perc", "castanet", 85, 0.7, 1.08, null);
+          add(bar, 5, "enemy_perc", "castanet", 85, 0.7, 1.10, null);
+          add(bar, 6, "enemy_perc", "castanet", 85, 0.7, 1.12, null);
+          addFlamencoBass(bar, ch, "fiesta", 1.08, 7);
+          addAccordionComp(bar, ch, "dance", 1.00, 7);
+          addMatadorTrumpet(bar, [[0,"E5",3.6,1.08,{scoop:true}],[4,"G#5",3.2,1.14,{scoop:true}]], 1.04);
+          addStrings(bar, 0, ch, 7.2, 0.88);
+          addHarpPattern(bar, ch, "dance", 0.98, 7);
+          for (const s of [0, 4]) add(bar, s, "nature_perc", "taiko", 45, 2.5, 0.94, null);
+          addAllyChordPhrase(bar, ch, finAlly[i], 1.04, "fiesta");
           continue;
         }
-        addGuitarComp(bar, ch, "rumba", 1.06);
-        addFlamencoGroove(bar, "festival", 1.08, { roll: (i === 3) });
-        addFlamencoBass(bar, ch, "festival", 1.08);
-        addAccordionComp(bar, ch, i % 2 === 0 ? "rumba" : "offbeat", 0.96);
-        addMatadorTrumpet(bar, secDTrumpet[i], 1.00);
-        if (i === 0 || i === 4) {
-          add(bar, 0, "enemy_perc", "crash", 49, 5.8, 0.94, null);
+        addGuitarComp(bar, ch, "compas", 1.05);
+        addFlamencoGroove(bar, "fiesta", 1.06, { roll: (i === 3 || i === 7) });
+        addFlamencoBass(bar, ch, "fiesta", 1.06);
+        addAccordionComp(bar, ch, i % 4 === 3 ? "hold" : "dance", 0.94);
+        if (i === 0 || i === 4 || i === 8) {
+          add(bar, 0, "enemy_perc", "crash", 49, 5.5, 0.92, null);
         }
-        addStrings(bar, 0, ch, 7.2, 0.86);
-        addStrings(bar, 8, ch, 7.2, 0.84);
-        addHarpPattern(bar, ch, (i === 0 || i === 4) ? "gliss" : "dance", 0.96);
-        for (const s of [0, 8]) add(bar, s, "nature_perc", "taiko", 45, 2.6, 0.90, null);
-        addAllyChordPhrase(bar, ch, secDAlly[i], 1.04, "power");
+        const fTrp = i % 2 === 0
+          ? [[0, ch==="Dm"?"F5":ch==="F"?"A5":ch==="C"?"G5":"E5", 4, 1.02], [6, ch==="Dm"?"A5":ch==="F"?"C6":ch==="C"?"E5":"A5", 4, 1.06]]
+          : [[2, ch==="E7"?"G#5":"D5", 3, 1.00], [8, ch==="E7"?"B5":"G5", 3, 1.06]];
+        addMatadorTrumpet(bar, fTrp, 0.96);
+        addStrings(bar, 0, ch, 10.8, 0.86);
+        addHarpPattern(bar, ch, (i === 0 || i === 4 || i === 8) ? "gliss" : "dance", 0.96);
+        add(bar, 0, "nature_perc", "taiko", 45, 2.4, 0.88, null);
+        addAllyChordPhrase(bar, ch, finAlly[i], 1.04, "fiesta");
       }
 
       events.sort((a, b) => a.step - b.step);
@@ -1278,7 +1249,7 @@
         const isHarm = !!(opts && opts.harm);
         const dest = pickVoiceDest(pianoVoices, opts);
         const extraRel = durSteps >= 4 ? 0.30 : 0.18;
-        const baseGain = isHarm ? 0.48 : 0.62;
+        const baseGain = isHarm ? 0.66 : 0.86;
         function playPianoKey(noteMidi, startT, ampScale) {
           const baseMidi = nearestKey(sampleMidis.piano, noteMidi);
           const buf = sampleBuffers.piano[baseMidi];
@@ -1308,7 +1279,7 @@
         const t0 = t + harmDelay(opts);
         playPianoKey(midi, t0, 1.0);
         if (!isHarm) {
-          const octScale = (durSteps >= 4 || ((localStep || 0) % 4 === 0)) ? 0.66 : 0.42;
+          const octScale = (durSteps >= 4 || ((localStep || 0) % 4 === 0)) ? 0.74 : 0.48;
           playPianoKey(midi - 12, t0 + 0.0035, octScale);
         }
       }
@@ -1552,7 +1523,7 @@
       const eOpts = extraOpts || {};
       const bpm = bpmOverride || DEFAULT_BPM;
       const stepSec = 60 / bpm / 4;
-      const barSamples = Math.round(stepSec * STEPS_PER_BAR * SAMPLE_RATE); // exact 63000 at 168 BPM
+      const barSamples = Math.round(stepSec * STEPS_PER_BAR * SAMPLE_RATE); // exact 44100 at 180 BPM (6/8)
       const isLoop = mode === "loop";
       const startBar = isLoop ? LOOP_START_BAR : 0;
       const numBars = isLoop ? (TOTAL_BARS - LOOP_START_BAR) : TOTAL_BARS;
@@ -2060,7 +2031,7 @@
           displayStep = nextStep;
           updateReadouts(displayStep);
         } else {
-          elapsedSec = startBar * (60 / currentBpm) * 4;
+          elapsedSec = startBar * (60 / currentBpm) * 3;
           startPlayback(startBar);
         }
       });
